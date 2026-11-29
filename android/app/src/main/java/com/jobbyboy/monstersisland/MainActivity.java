@@ -30,7 +30,12 @@ import java.net.URL;
 
 public class MainActivity extends Activity {
     // Versione del "guscio" Android: va aumentata solo quando cambia questo file Java.
-    static final int SHELL = 4;
+    static final int SHELL = 5;
+    // ID di PROVA di Google AdMob: sostituire con quelli veri prima della pubblicazione.
+    static final String AD_INTER = "ca-app-pub-3940256099942544/1033173712";
+    static final String AD_REWARD = "ca-app-pub-3940256099942544/5224354917";
+    private com.google.android.gms.ads.interstitial.InterstitialAd inter;
+    private com.google.android.gms.ads.rewarded.RewardedAd reward;
     static final String BASE = "https://github.com/jobbyboy/monsters-island/releases/download/ultima/";
 
     private WebView web;
@@ -58,6 +63,8 @@ public class MainActivity extends Activity {
         s.setAllowUniversalAccessFromFileURLs(true);
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient());
+        web.addJavascriptInterface(new AdsBridge(), "NativeAds");
+        try { com.google.android.gms.ads.MobileAds.initialize(this, st -> { runOnUiThread(() -> { loadInter(); loadReward(); }); }); } catch (Throwable t) {}
         web.setVisibility(View.INVISIBLE);
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
 
@@ -185,6 +192,47 @@ public class MainActivity extends Activity {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(BASE + "MonstersIsland.apk"))))
             .setNegativeButton("Più tardi", null)
             .show();
+    }
+
+
+    private com.google.android.gms.ads.AdRequest req() { return new com.google.android.gms.ads.AdRequest.Builder().build(); }
+    private void loadInter() {
+        try { com.google.android.gms.ads.interstitial.InterstitialAd.load(this, AD_INTER, req(), new com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback() {
+            @Override public void onAdLoaded(com.google.android.gms.ads.interstitial.InterstitialAd a) { inter = a; }
+            @Override public void onAdFailedToLoad(com.google.android.gms.ads.LoadAdError e) { inter = null; web.postDelayed(MainActivity.this::loadInter, 60000); }
+        }); } catch (Throwable t) {}
+    }
+    private void loadReward() {
+        try { com.google.android.gms.ads.rewarded.RewardedAd.load(this, AD_REWARD, req(), new com.google.android.gms.ads.rewarded.RewardedAdLoadCallback() {
+            @Override public void onAdLoaded(com.google.android.gms.ads.rewarded.RewardedAd a) { reward = a; }
+            @Override public void onAdFailedToLoad(com.google.android.gms.ads.LoadAdError e) { reward = null; web.postDelayed(MainActivity.this::loadReward, 30000); }
+        }); } catch (Throwable t) {}
+    }
+    private void js(String code) { runOnUiThread(() -> web.evaluateJavascript("(function(){try{" + code + "}catch(e){}})()", null)); }
+    class AdsBridge {
+        @android.webkit.JavascriptInterface public boolean available() { return true; }
+        @android.webkit.JavascriptInterface public boolean rewardReady() { return reward != null; }
+        @android.webkit.JavascriptInterface public void showInterstitial() {
+            runOnUiThread(() -> {
+                if (inter == null) { js("adDone('inter',false)"); loadInter(); return; }
+                inter.setFullScreenContentCallback(new com.google.android.gms.ads.FullScreenContentCallback() {
+                    @Override public void onAdDismissedFullScreenContent() { inter = null; loadInter(); immersive(); js("adDone('inter',true)"); }
+                    @Override public void onAdFailedToShowFullScreenContent(com.google.android.gms.ads.AdError e) { inter = null; loadInter(); js("adDone('inter',false)"); }
+                });
+                inter.show(MainActivity.this);
+            });
+        }
+        @android.webkit.JavascriptInterface public void showRewarded(final String tag) {
+            runOnUiThread(() -> {
+                if (reward == null) { js("adDone('" + tag + "',false)"); loadReward(); return; }
+                final boolean[] got = {false};
+                reward.setFullScreenContentCallback(new com.google.android.gms.ads.FullScreenContentCallback() {
+                    @Override public void onAdDismissedFullScreenContent() { reward = null; loadReward(); immersive(); js("adDone('" + tag + "'," + got[0] + ")"); }
+                    @Override public void onAdFailedToShowFullScreenContent(com.google.android.gms.ads.AdError e) { reward = null; loadReward(); js("adDone('" + tag + "',false)"); }
+                });
+                reward.show(MainActivity.this, r -> got[0] = true);
+            });
+        }
     }
 
     private void immersive() {
