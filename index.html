@@ -5019,7 +5019,7 @@ const IMG_BATTLE=true;function buildMonster(id,size,lvl,flip){if(CRM[id]&&!IMG_B
  const outer=new THREE.Group(),inner=new THREE.Group();outer.add(inner);const geo=new THREE.PlaneGeometry(w,h);
  const m=new THREE.MeshBasicMaterial({map:monTex(id),transparent:true,alphaTest:.3,side:THREE.DoubleSide});const k=1-gr.dark*.6;m.color.setRGB(k,k,k);m.userData.base=k;
  let aura=null;if(gr.agg>.75){const am=new THREE.MeshBasicMaterial({map:monTex(id),transparent:true,color:NIGHTM?'#ff0000':'#ff2a0a',opacity:.18+(gr.agg-.75)*.45,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});aura=new THREE.Mesh(geo,am);aura.position.set(0,h/2,-.03);aura.scale.set(1.1,1.08,1);inner.add(aura)}
- const pl=new THREE.Mesh(geo,m);pl.position.y=h/2;inner.add(pl);if(!flip)inner.scale.x=-1;
+ const pl=new THREE.Mesh(geo,m);pl.position.y=h/2;inner.add(pl);if((!flip)!==!!({m14:1,m15:1,m27:1,m32:1,xm32:1}[id]))inner.scale.x=-1;
  const sh=new THREE.Mesh(new THREE.CircleGeometry(w*.34,24),new THREE.MeshBasicMaterial({color:'#000',transparent:true,opacity:.32,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.scale.y=.5;sh.position.y=.02;outer.add(sh);
  outer.userData={inner,plane:pl,mats:[m],wings:[],aura,flip};return outer}
 function animMonster(o,t,k){const u=o.userData;u.inner.scale.y=1+Math.sin(t/480+k)*.012;u.inner.position.y=Math.max(0,Math.sin(t/480+k))*.012;u.inner.rotation.z=Math.sin(t/1100+k)*.012;if(u.aura)u.aura.material.opacity=Math.max(.1,u.aura.material.opacity*.98+(.2+.2*Math.sin(t/180))*.02)}
