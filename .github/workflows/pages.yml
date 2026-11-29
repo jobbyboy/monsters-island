@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.dep.outputs.page_url }}
+      url: ${{ steps.dep.outputs.page_url || steps.dep1.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Prepara sito
@@ -29,5 +29,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - run: sleep 8
+      - id: dep1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.dep1.outcome == 'failure'
+        run: sleep 30
       - id: dep
+        if: steps.dep1.outcome == 'failure'
         uses: actions/deploy-pages@v4
