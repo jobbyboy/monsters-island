@@ -5929,7 +5929,7 @@ function goInside(h){if(mode!=='world')return;if(!(P.x===h.door[0]&&P.y===h.door
  const ex=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1),new THREE.MeshBasicMaterial({map:sparkTex(),color:'#ffcf7a',transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}));ex.rotation.x=-Math.PI/2;ex.position.set(4.5,.03,9.3);sc.add(ex);
  if(!goInside.kai){const g=new THREE.Group();loadHeroModel(g);goInside.kai=g}const kai=goInside.kai;kai.scale.setScalar(1.3);sc.add(kai);
  try{interiorStyle(room,furn)}catch(e){console.warn('intstyle',e)}try{houseExtras(h,room,furn,inter,blk)}catch(e){console.warn('hx',e)}const cam=new THREE.PerspectiveCamera(40,1,.1,60);
- HIN={h,sc,cam,kai,fire,flames,chest,ex,blk,inter,furn,fireMx,fireL1,fireL2,x:4,y:9,fx:4,fy:9,tx:4,ty:9,t:0,mv:false,walk:0,dir:'u',name:HOUSE_NAMES[Math.abs(hsh(h.id))%HOUSE_NAMES.length]};
+ HIN={h,sc,cam,kai,fire,flames,chest,ex,blk,inter,furn,fireMx,fireL1,fireL2,x:4,y:9,fx:4,fy:9,tx:4,ty:9,t:0,mv:false,walk:0,dir:'u',name:VAR==='astronomo'?"Casa dell'astronomo":HOUSE_NAMES[Math.abs(hsh(h.id))%HOUSE_NAMES.length]};
  mode='house';banner('🏠 '+HIN.name);try{musicTrack('house')}catch(e){}
  setTimeout(()=>{if(HIN&&!S.picked[cl.id])toast('La casa è vuota... ma i Predatori di Zanna potrebbero aver dimenticato qualcosa.')},900)}
 function zoneMapCanvas(z){const bg=mmBuild(z),K=8,PAD=70,TOP=120,cw=bg.width+PAD*2,ch=bg.height+PAD+TOP,c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');
