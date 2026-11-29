@@ -5664,6 +5664,7 @@ function icoCastle(g,x,y,s){g.save();g.translate(x,y);g.lineWidth=Math.max(1,s*.
  icoTower(g,-s*.45,0,s*.16,s*.5);icoTower(g,s*.45,0,s*.16,s*.5);icoTower(g,0,-s*.12,s*.22,s*.62);
  [[-s*.45,-s*.5,s*.11],[s*.45,-s*.5,s*.11],[0,-s*.74,s*.14]].forEach(([a,b,r])=>{g.fillStyle='#8a4a2a';g.beginPath();g.moveTo(a-r,b-r*.25);g.lineTo(a,b-r*2.2);g.lineTo(a+r,b-r*.25);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(a,b-r*2.2);g.lineTo(a,b-r*3);g.stroke();g.fillStyle='#a0281c';g.beginPath();g.moveTo(a,b-r*3);g.lineTo(a+r*1.2,b-r*2.75);g.lineTo(a,b-r*2.5);g.fill()});
  g.fillStyle=INK;g.beginPath();g.moveTo(-s*.07,0);g.lineTo(-s*.07,-s*.12);g.arc(0,-s*.12,s*.07,Math.PI,0);g.lineTo(s*.07,0);g.fill();g.restore()}
+function icoMagicTree(g,x,y,s){g.save();g.translate(x,y);const lw=Math.max(1,s*.05);g.lineWidth=lw;g.strokeStyle=INK;g.fillStyle='rgba(40,25,10,.25)';g.beginPath();g.ellipse(0,s*.42,s*.42,s*.12,0,0,7);g.fill();g.fillStyle='#7a4a22';g.beginPath();g.moveTo(-s*.09,s*.42);g.lineTo(-s*.06,-s*.02);g.lineTo(s*.06,-s*.02);g.lineTo(s*.09,s*.42);g.closePath();g.fill();g.stroke();g.fillStyle='#6f9a4a';[[-.2,-.12,.24],[.2,-.12,.24],[0,-.3,.3],[-.1,-.04,.2],[.1,-.04,.2]].forEach(([a,b,r])=>{g.beginPath();g.arc(a*s,b*s,r*s,0,7);g.fill();g.stroke()});g.fillStyle='#8cbf5e';[[0,-.36,.14],[-.2,-.18,.1],[.18,-.2,.1]].forEach(([a,b,r])=>{g.beginPath();g.arc(a*s,b*s,r*s,0,7);g.fill()});g.fillStyle='#ffe27a';[[-.24,-.28],[.22,-.36],[.02,-.5],[.28,-.06]].forEach(([a,b])=>{g.beginPath();g.arc(a*s,b*s,s*.035,0,7);g.fill()});g.restore()}
 function icoFount(g,x,y,s){g.save();g.translate(x,y);g.lineWidth=Math.max(1,s*.05);g.strokeStyle=INK;g.fillStyle='rgba(40,25,10,.25)';g.beginPath();g.ellipse(0,s*.2,s*.62,s*.2,0,0,7);g.fill();
  g.fillStyle='#d9c69a';g.beginPath();g.ellipse(0,s*.08,s*.55,s*.2,0,0,7);g.fill();g.stroke();g.fillStyle='#8fb3bd';g.beginPath();g.ellipse(0,s*.05,s*.42,s*.13,0,0,7);g.fill();g.stroke();
  g.fillStyle='#d9c69a';g.fillRect(-s*.07,-s*.35,s*.14,s*.4);g.strokeRect(-s*.07,-s*.35,s*.14,s*.4);g.beginPath();g.ellipse(0,-s*.35,s*.25,s*.08,0,0,7);g.fill();g.stroke();
@@ -5698,6 +5699,7 @@ function mmBuild(z){const y0=mmY0(z),ZH=mmZH(z),K=8,c=document.createElement('ca
  for(let y=0;y<ZH;y+=2)for(let x=0;x<W;x+=2){const ch=at(x,y);if(ch!=='T'&&ch!==','&&ch!=='M')continue;const q=hash(x*7+z,y*3);if(ch===','&&q%3)continue;icoTree(g,(x+.5+((q%10)/10-.5))*K,(y+.5)*K,K*(ch==='T'?1.6:1.1),pine||ch==='M')}
  HOUSES.forEach(h=>{if(h.y<y0||h.y>=y0+ZH)return;icoHouse(g,(h.x+h.w/2)*K,(h.y-y0+h.h/2)*K,K*Math.max(h.w,h.h)*.95,h.k!=='casa')});
  FOUNTS.forEach(f=>{if(f[1]<y0||f[1]>=y0+ZH)return;icoFount(g,(f[0]+.5)*K,(f[1]-y0+.5)*K,K*3)});
+ MAGIC.forEach(m=>{if(m.y<y0||m.y>=y0+ZH)return;icoMagicTree(g,(m.x+.5)*K,(m.y-y0+.5)*K,K*(m.big?5:3))});
  if(z===NZ-1&&SUMMON){const K_=SUMMON.keep;icoCastle(g,GX*K+K/2,(K_[3]-y0)*K,K*20)}
  const vg=g.createRadialGradient(c.width/2,c.height/2,c.height*.25,c.width/2,c.height/2,c.width*.75);vg.addColorStop(0,'rgba(255,240,200,0)');vg.addColorStop(1,'rgba(90,55,15,.35)');g.fillStyle=vg;g.fillRect(0,0,c.width,c.height);
  return c}
