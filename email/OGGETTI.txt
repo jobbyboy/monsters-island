@@ -1,0 +1,3 @@
+reset-password: 🗝️ Monsters Island – Recupera la tua password
+confirm-signup: ⚔️ Benvenuto su Monsters Island – Conferma la tua email
+change-email: ✉️ Monsters Island – Conferma la nuova email
