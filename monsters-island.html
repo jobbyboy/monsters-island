@@ -5131,7 +5131,7 @@ function genWorld(){LAKES=[];SUMMON=null;
   // castello di Lord Fang e santuario dell'Eclisse
   if(z===NZ-1){const Y0=y0;{const y0=Y0+12;const FW=y0+42,BW=y0+13,CL=GX-20,CR=GX+20,AX=GX,AY=BW-36;
    for(let y=Y0-TOPX;y<BW;y++)for(let x=1;x<W-1;x++)MAP[y][x]=(x<=2||x>=W-3||y<=Y0-TOPX+1||y===BW-1)?'#':'a';
-   for(let y=AY+5;y<BW;y++)MAP[y][GX]='=';
+   for(let y=AY+5;y<BW;y++)for(let x=GX-1;x<=GX+1;x++)MAP[y][x]='=';
    {const FY=BW-21,JY=FY;for(let x=GX-13;x<=GX+13;x++)MAP[JY][x]='=';for(let yy=FY-2;yy<=FY+2;yy++)for(let xx=GX-15;xx<=GX-11;xx++)MAP[yy][xx]=(Math.abs(yy-FY)<=1&&Math.abs(xx-GX+13)<=1)?'F':'=';FOUNTS.push([GX-13,FY]);MAGIC.push({id:'MGsanct',x:GX+13,y:FY,z,castle:1,big:1});window.__SFY=FY}
    for(let y=BW;y<=y0+49;y++)for(let x=CL-2;x<=CR+2;x++)MAP[y][x]='.';
    for(let y=BW+1;y<FW;y++)for(let x=CL+1;x<CR;x++)MAP[y][x]='c';
