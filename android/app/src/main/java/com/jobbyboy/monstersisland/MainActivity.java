@@ -31,9 +31,9 @@ import java.net.URL;
 public class MainActivity extends Activity {
     // Versione del "guscio" Android: va aumentata solo quando cambia questo file Java.
     static final int SHELL = 5;
-    // ID di PROVA di Google AdMob: sostituire con quelli veri prima della pubblicazione.
-    static final String AD_INTER = "ca-app-pub-3940256099942544/1033173712";
-    static final String AD_REWARD = "ca-app-pub-3940256099942544/5224354917";
+    // APK di prova (debug): annunci di PROVA di Google. Versione Google Play (release): annunci veri.
+    static final String AD_INTER = BuildConfig.PLAY_STORE ? "ca-app-pub-7619205583660579/2504489698" : "ca-app-pub-3940256099942544/1033173712";
+    static final String AD_REWARD = BuildConfig.PLAY_STORE ? "ca-app-pub-7619205583660579/1860270679" : "ca-app-pub-3940256099942544/5224354917";
     private com.google.android.gms.ads.interstitial.InterstitialAd inter;
     private com.google.android.gms.ads.rewarded.RewardedAd reward;
     static final String BASE = "https://github.com/jobbyboy/monsters-island/releases/download/ultima/";

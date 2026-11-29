@@ -24,11 +24,13 @@ android {
         debug {
             debuggable true
             buildConfigField "boolean", "PLAY_STORE", "false"
+            manifestPlaceholders = [admobAppId: "ca-app-pub-3940256099942544~3347511713"]
             if (System.getenv("MI_KEYSTORE")) signingConfig signingConfigs.upload
         }
         release {
             minifyEnabled false
             buildConfigField "boolean", "PLAY_STORE", "true"
+            manifestPlaceholders = [admobAppId: "ca-app-pub-7619205583660579~6354049459"]
             if (System.getenv("MI_KEYSTORE")) signingConfig signingConfigs.upload
         }
     }
