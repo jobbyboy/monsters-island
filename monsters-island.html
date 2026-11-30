@@ -4610,7 +4610,7 @@ const ASSETS={"best":[{"id":"c01","n":"Spinewolf","mix":"Lupo + Istrice","el":["
  const C={clear(){for(const k in LG)LG[k].C.clear()}};
  function tr(s){const l=window.LANG;if(l==='it'||!s||typeof s!=='string')return s;if(!/[A-Za-zÀ-ú]{2}/.test(s))return s;const G=lg(l);if(!G)return s;const {D,big,wre}=G;let r=G.C.get(s);if(r!==undefined)return r;
   const t=s.trim();let hit=null;if(D[t]===undefined){const pre=(t.match(/^[^A-Za-zÀ-ú]*/)||[''])[0],bd=t.slice(pre.length);for(const[re_,rp]of G.PT){if(re_.test(bd)){hit=pre+bd.replace(re_,rp);break}}}if(hit!==null){r=s.replace(t,hit);r=r.replace(big,m=>D[m]!==undefined?D[m]:m)}else if(D[t]!==undefined){r=s.replace(t,D[t])}else{r=s.replace(big,m=>D[m]!==undefined?D[m]:m);if(wre)r=r.replace(wre,m=>D[m])}
-  if(l==='en')r=r.replace(/(\w[\w'’ ]*?) appears! \(Lv /,'A wild $1 appears! (Lv ').replace(/A wild A wild /,'A wild ');
+  if(l==='en')r=r.replace(/(\w[\w'’ ]*?) appears! \(Lv /,'A wild $1 appears! (Lv ').replace(/A wild A wild /,'A wild ');if(l==='es')r=r.replace(/^Un salvaje (.+?) aparece! \(Nv /,'¡Un $1 salvaje aparece! (Nv ');if(l==='fr')r=r.replace(/^Un sauvage (.+?) apparaît ! \(Nv /,'Un $1 sauvage apparaît ! (Nv ');
   if(G.C.size>20000)G.C.clear();G.C.set(s,r);return r}
  window.tr=tr;
  const ST=new WeakMap();
@@ -7555,9 +7555,9 @@ function shopMenu(){const body=openModal('Bottega',true,()=>{mode='world'});try{
  ic('<img src="'+ITEM_IMG.pozione+'">');row('Sacca di pozioni','3 Pozioni','100 🪙',S.coins<100,async()=>{if(S.coins<100)return;S.coins-=100;S.items.pozione=(S.items.pozione||0)+3;hud();save();await rewardFx(ITEM_IMG.pozione,'+3 Pozioni!','#ff5ac8');shopMenu()});
  ic('<img src="'+ITEM_IMG.fgrande+'">');row('Forziere grande','Tante monete e 3 oggetti rari','600 🪙',S.coins<600,async()=>{if(S.coins<600)return;S.coins-=600;const g=chestRoll(true);await rewardFx(ITEM_IMG.fgrande,'Forziere grande!','#ff6a3a');showLoot('🎁 Forziere grande',g);shopMenu()});
  ic('<img src="'+ITEM_IMG.sigillo+'">',true,'RARISSIMO');row('Sigillo d\'Oro dei Druidi','Cattura qualsiasi creatura al primo colpo. Si trova solo qui · ne hai '+(S.items.sigillo||0),'2500 🪙',S.coins<2500,async()=>{if(S.coins<2500)return;S.coins-=2500;S.items.sigillo=(S.items.sigillo||0)+1;hud();save();await rewardFx(ITEM_IMG.sigillo,'Sigillo d\'Oro dei Druidi!');shopMenu()});
- sec('⭐ Offerta speciale');
+ if(S.noAds){ sec('⭐ Offerta speciale');
  ic('<img src="'+ITEM_IMG.corona+'">',true,'OFFERTA');row('Edizione del Custode · 2,99 €','Niente pubblicità forzate per sempre + Mega Forziere con tutto: '+CUSTODE_PACK.map(([k,q])=>q+' '+(k==='coins'?'monete':(ITEMS[k]?ITEMS[k].n:k))).join(', '),S.noAds?'Acquistata':'Presto',true,()=>{});
- const n=el('div','mv',S.noAds?'Grazie per il tuo sostegno!':'L\'acquisto sarà attivo quando Monsters Island sarà su Google Play.');body.appendChild(n)}
+ const n=el('div','mv',S.noAds?'Grazie per il tuo sostegno!':'L\'acquisto sarà attivo quando Monsters Island sarà su Google Play.');body.appendChild(n)}}
 function questMenu(){S.q=S.q||{};const body=openModal('📜 Missioni',true,()=>pauseMenu());const L=[];const pk=S.picked||{};const cnt=f=>LOOT.filter(f).length,got=f=>LOOT.filter(l=>f(l)&&pk[l.id]).length;const ok=(a,b)=>a>=b?'✅ Completata':a+' / '+b;
  L.push(['Conquista le terre',ok((S.conquered||[]).filter(Boolean).length,NZ)+' · batti il guardiano di ogni terra']);
  L.push(['Le Ametiste dell\'Eclisse',ok(Object.keys(S.amu||{}).length,NZ)+' · te le danno i guardiani']);
