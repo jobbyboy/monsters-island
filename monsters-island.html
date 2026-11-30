@@ -6513,7 +6513,7 @@ function releaseAll(){dpSet(null)}
 let dlgWait=null;
 function pressA(){if(window.__fishTira){window.__fishTira();return}sfx('click');if(lvWait&&!document.getElementById('lorescroll')&&!lvShowing&&!document.querySelector('#amupop:not(.hidden),#eyepop:not(.hidden)'))lvWait=null;if(lvWait){lvWait();return}if(dlgWait){const f=dlgWait;dlgWait=null;f();return}if(msgWait){msgWait();return}
  if(HIN&&mode==='house'){houseA();return}
- if(mode==='world'&&!P.moving){const[dx,dy]=DV[P.dir];const n=npcAt(P.x+dx,P.y+dy);if(!n&&extraA())return;if(n)interact(n);else{const ch=chestAt(P.x+dx,P.y+dy)||LOOT.find(q=>q.chest&&!S.picked[q.id]&&Math.abs(q.x-P.x)<=1&&Math.abs(q.y-P.y)<=1);if(ch){openChest(ch);return}const h=houseAt(P.x+dx,P.y+dy);if(h)enterHouse(h)}}}
+ if(mode==='world'&&!P.moving){const[dx,dy]=DV[P.dir];let n=npcAt(P.x+dx,P.y+dy);if(!n){const sh_=NPCS.find(q=>q.kind==='shop'&&q.x+1===P.x+dx&&q.y===P.y+dy);if(sh_)n=sh_}if(!n&&extraA())return;if(n)interact(n);else{const ch=chestAt(P.x+dx,P.y+dy)||LOOT.find(q=>q.chest&&!S.picked[q.id]&&Math.abs(q.x-P.x)<=1&&Math.abs(q.y-P.y)<=1);if(ch){openChest(ch);return}const h=houseAt(P.x+dx,P.y+dy);if(h)enterHouse(h)}}}
 function pressB(){sfx('click');if(dlgWait){const f=dlgWait;dlgWait=null;f();return}if(msgWait){msgWait();return}
  {const ls=document.querySelector('#lorescroll .lsx');if(ls){ls.click();return}const pz=$('pausebox');if(pz){pzClose();return}}
  {const mm=$('mmap');if(mm&&mm.classList.contains('big')){mm.classList.remove('big');if(mode==='busy'&&mm._m){mode='world';mm._m=0}return}}
