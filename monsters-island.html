@@ -7401,6 +7401,8 @@ async function statueTouch(q){mode='busy';const n=S.statN||0;const LORE=['«Prim
  if(n>=q.n){await talk(['La statua '+['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'][q.n-1]+' brilla di luce azzurra.',LORE[q.n-1]],'Statua antica');mode='world';return}
  if(n!==q.n-1){await talk(['Una statua antica con il numero '+['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'][q.n-1]+'... è spenta.','Forse bisogna risvegliare prima le statue con i numeri più bassi.'],'Statua antica');mode='world';return}
  S.statN=q.n;updQ();sfx('level');try{magicSfx('chime')}catch(e){}await talk(['Tocchi la statua... le rune si accendono!',LORE[q.n-1]],'Statua antica '+['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'][q.n-1]);
+ if(q.n===1)await talk(['Una voce antica sussurra dalla pietra...','«Quando tutte e cinque le statue torneranno a brillare, l\'antico guardiano di Malakor si risveglierà.»'],'Statua antica Ⅰ');
+ const SR={1:[['pozione',2]],2:[['superpozione',1],['coin',50]],3:[['pietra',1]],4:[['elisir',1]]}[q.n];if(SR){releaseAll();for(const[k,v]of SR){if(k==='coin'){S.coins=(S.coins||0)+v;hud();await rewardFx(ITEM_IMG.sacchetto,'+'+v+' monete','#ffd34a')}else{S.items[k]=(S.items[k]||0)+v;await itemsFx([[k,v]])}}}
  if(q.n===Math.min(5,NZ-2)){S.items.elisir=(S.items.elisir||0)+2;S.items.pietra=(S.items.pietra||0)+2;await talk(['Tutte le statue sono risvegliate! Una luce sale verso il cielo.','Ricevi 2 Elisir di Rinascita e 2 Pietre elementali.'],'')}save();mode='world'}
 function extraStep(){if(!S)return;try{bunEnsure();if(bunStep())return}catch(e){console.warn('bun',e)}if(S.bait>0){S.bait--;if(S.bait===0)toast('L\'effetto dell\'esca è finito.')}raceTick();
  for(const q of QSPOTS){if(!qVisible(q)||Math.abs(q.x-P.x)>1||Math.abs(q.y-P.y)>1||q.k==='statua')continue;
