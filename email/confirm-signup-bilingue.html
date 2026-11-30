@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><body style="margin:0;padding:0;background:#1d140a;font-family:Georgia,serif">
+{{ if eq .Data.lang "it" }}
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#1d140a;padding:24px 0"><tr><td align="center">
+<table width="460" cellpadding="0" cellspacing="0" style="max-width:460px;background:#2e2010;border:3px solid #c9a24a;border-radius:16px">
+<tr><td align="center" style="padding:24px 24px 6px"><img src="https://jobbyboy.github.io/monsters-island/email-logo.png" width="160" height="160" alt="Monsters Island" style="display:block;border:0"></td></tr>
+<tr><td align="center" style="padding:6px 28px 0;color:#f3dfa8;font-size:24px;font-weight:bold;letter-spacing:1px">Benvenuto, Custode!</td></tr>
+<tr><td style="padding:16px 32px 8px;color:#f3e3c0;font-size:16px;line-height:1.55;text-align:center">Grazie per esserti registrato a <b>Monsters Island</b>.<br>Conferma la tua email per salvare online la tua avventura e non perdere mai le tue creature.</td></tr>
+<tr><td align="center" style="padding:14px 24px 22px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 30px;background:#a8792c;color:#ffffff;text-decoration:none;font-size:17px;font-weight:bold;border-radius:10px;border:2px solid #f3dfa8">Conferma la mia email</a></td></tr>
+<tr><td style="padding:0 32px 24px;color:#b8a07a;font-size:13px;line-height:1.5;text-align:center">Se non ti sei registrato tu, ignora questa email.<br><br>— Il team di Monsters Island</td></tr>
+</table></td></tr></table>{{ else }}
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#1d140a;padding:24px 0"><tr><td align="center">
+<table width="460" cellpadding="0" cellspacing="0" style="max-width:460px;background:#2e2010;border:3px solid #c9a24a;border-radius:16px">
+<tr><td align="center" style="padding:24px 24px 6px"><img src="https://jobbyboy.github.io/monsters-island/email-logo.png" width="160" height="160" alt="Monsters Island" style="display:block;border:0"></td></tr>
+<tr><td align="center" style="padding:6px 28px 0;color:#f3dfa8;font-size:24px;font-weight:bold;letter-spacing:1px">Welcome, Guardian!</td></tr>
+<tr><td style="padding:16px 32px 8px;color:#f3e3c0;font-size:16px;line-height:1.55;text-align:center">Thanks for signing up to <b>Monsters Island</b>.<br>Confirm your email to save your adventure online and never lose your creatures.</td></tr>
+<tr><td align="center" style="padding:14px 24px 22px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 30px;background:#a8792c;color:#ffffff;text-decoration:none;font-size:17px;font-weight:bold;border-radius:10px;border:2px solid #f3dfa8">Confirm my email</a></td></tr>
+<tr><td style="padding:0 32px 24px;color:#b8a07a;font-size:13px;line-height:1.5;text-align:center">If you didn't sign up, ignore this email.<br><br>— The Monsters Island team</td></tr>
+</table></td></tr></table>{{ end }}
+</body></html>

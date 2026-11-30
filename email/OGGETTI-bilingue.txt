@@ -1,0 +1,3 @@
+reset-password: {{ if eq .Data.lang "it" }}🗝️ Monsters Island – Recupera la tua password{{ else }}🗝️ Monsters Island – Reset your password{{ end }}
+confirm-signup: {{ if eq .Data.lang "it" }}⚔️ Benvenuto su Monsters Island – Conferma la tua email{{ else }}⚔️ Welcome to Monsters Island – Confirm your email{{ end }}
+change-email: {{ if eq .Data.lang "it" }}✉️ Monsters Island – Conferma la nuova email{{ else }}✉️ Monsters Island – Confirm your new email{{ end }}
