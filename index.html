@@ -5144,7 +5144,7 @@ function genWorld(){LAKES=[];SUMMON=null;
   // radura al posto delle case: colline, alberi, sorgenti magiche e un mercante ambulante
   for(let k=0;k<5;k++){const hx=4+Math.floor(r()*(W-8)),hy=vy0+Math.floor(r()*3);if(Math.abs(hx-GX)<4)continue;for(let y=hy;y<hy+2;y++)for(let x=hx;x<hx+2+(k%2);x++)if(get(x,y)==='.'||get(x,y)==='f')MAP[y][x]='M'}
   for(let k=0;k<26;k++){const tx=3+Math.floor(r()*(W-6)),ty=vy0+Math.floor(r()*(vy1-vy0));if(get(tx,ty)==='.'&&Math.abs(tx-GX)>2&&Math.abs(ty-vs)>1)MAP[ty][tx]='T'}
-  const fx=GX,fy=z===NZ-1?vs:vs-2;for(let yy=fy-3;yy<=fy+3;yy++)for(let xx=fx-3;xx<=fx+3;xx++){if(Math.abs(xx-fx)===3&&Math.abs(yy-fy)===3)continue;if(Math.abs(xx-fx)<=1&&Math.abs(yy-fy)<=1)MAP[yy][xx]='F';else path(xx,yy)}FOUNT[z]=[fx,fy];FOUNTS.push([fx,fy]);
+  const fx=GX,fy=z===NZ-1?vs:(z===0?vs-6:vs-2);for(let yy=fy-3;yy<=fy+3;yy++)for(let xx=fx-3;xx<=fx+3;xx++){if(Math.abs(xx-fx)===3&&Math.abs(yy-fy)===3)continue;if(Math.abs(xx-fx)<=1&&Math.abs(yy-fy)<=1)MAP[yy][xx]='F';else path(xx,yy)}FOUNT[z]=[fx,fy];FOUNTS.push([fx,fy]);
   
   {const mx=z===NZ-1?GX-9:GX-3,my=vs+2;MAP[my][mx]='.';if(z===NZ-1)for(let xx=mx+1;xx<GX-2;xx++)MAP[my][xx]='=';NPCS.push({id:'shop'+z,kind:'shop',x:mx,y:my,dir:'r',name:'Mercante Godric',c:'#0ea5e9',z})}
   // colline sparse nelle zone selvagge
