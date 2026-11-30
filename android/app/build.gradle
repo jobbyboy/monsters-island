@@ -3,7 +3,7 @@ android {
     namespace 'com.jobbyboy.monstersisland'
     compileSdk 36
     defaultConfig {
-        applicationId "com.jobbyboy.monstersisland"
+        applicationId "com.rottenspace.monstersisland"
         minSdk 24
         targetSdk 36
         versionCode (System.getenv("GITHUB_RUN_NUMBER") ? System.getenv("GITHUB_RUN_NUMBER").toInteger() : 1)
