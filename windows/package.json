@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Monsters Island – La fuga di Kai",
   "main": "main.js",
-  "author": "jobbyboy",
+  "author": "Rotten Space",
   "license": "UNLICENSED",
   "devDependencies": {
     "electron": "31.7.7",

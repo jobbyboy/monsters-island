@@ -36,7 +36,7 @@ public class MainActivity extends Activity {
     static final String AD_REWARD = BuildConfig.PLAY_STORE ? "ca-app-pub-7619205583660579/1860270679" : "ca-app-pub-3940256099942544/5224354917";
     private com.google.android.gms.ads.interstitial.InterstitialAd inter;
     private com.google.android.gms.ads.rewarded.RewardedAd reward;
-    static final String BASE = "https://github.com/jobbyboy/monsters-island/releases/download/ultima/";
+    static final String BASE = "https://github.com/rottenspace/monsters-island/releases/download/ultima/";
 
     private WebView web;
     private LinearLayout splash;
