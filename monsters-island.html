@@ -6499,7 +6499,7 @@ function update(dt){
 }
 function onStep(){
  sfx('step');
- S.steps=(S.steps||0)+1;try{extraStep()}catch(e){console.warn(e)}if(S.steps%60===0)gainXP(2,'passi');if(S.steps%12===0)setTimeout(()=>autoSave(),0);
+ S.steps=(S.steps||0)+1;try{extraStep()}catch(e){console.warn(e)}if(S.steps%60===0)gainXP(2,'passi');
  {const l=LOOT.find(q=>q.x===P.x&&q.y===P.y&&!S.picked[q.id])||LOOT.find(q=>!q.chest&&!S.picked[q.id]&&Math.abs(q.x-P.x)<=1&&Math.abs(q.y-P.y)<=1);if(l&&!l.bag&&!S.hasBag){toast('Non hai dove metterlo... prima trova uno zaino!')}else if(l&&l.bag){S.picked[l.id]=true;S.hasBag=true;S.items.pozione=(S.items.pozione||0)+3;S.items.sasso=(S.items.sasso||0)+8;S.items.trappola=(S.items.trappola||0)+3;sfx('pickup');save();setTimeout(async()=>{mode='busy';releaseAll();await talk(['Uno zaino! Qualcuno l\'ha perso sulla spiaggia...','Dentro ci sono 3 Pozioni, 8 Sassi e 3 Trappole runiche.','Le trappole e le reti runiche sono magiche: imprigionano la creatura e la rimpiccioliscono, così puoi portarla nello zaino.','Nell\'erba alta ci sono le creature selvatiche. Indebolisci una creatura con i sassi, poi usa una trappola per catturarlo!'],S.name||'Kai');mode='world'},50)}else if(l&&!l.chest){S.picked[l.id]=true;gainXP(3,'oggetto');
   lootFX(l.x,l.y);if(l.coin){S.coinT=S.coinT||{};S.coinT[l.id]=Date.now();const cq=1+(hsh(l.id+(S.coinR||0))%3+3)%3;S.coins+=cq;showLoot('',[{k:'coin',q:cq}],true);hud()}
   else if(l.chest){return;const rr=mulberry32(l.seed),z=zoneOfY(l.y),got=[];const c=10+Math.floor(rr()*30)+z*6;S.coins+=c;got.push('🪙 '+c+' monete');
@@ -6509,7 +6509,7 @@ function onStep(){
   else{const lq=l.it==='polvere'?5:l.q;S.items[l.it]=(S.items[l.it]||0)+lq;showLoot('✨ '+ITEMS[l.it].n,[{k:l.it,q:lq,n:ITEMS[l.it].n}],false);S.seenIt=S.seenIt||{};if(!S.seenIt[l.it]){S.seenIt[l.it]=1;setTimeout(()=>toast('📜 '+ITEMS[l.it].n+': '+ITEMS[l.it].d),1800)}}
   sfx('pickup');save()}}
  S.px=P.x;S.py=P.y;S.dir=P.dir;steps++;calm=Math.max(0,calm-1);
- const z=zoneOfY(P.y);if(z!==curZone){S.zv=S.zv||{};if(!S.zv[z]){S.zv[z]=1;lvlSnap(z);if(z>0)gainXP(200,'nuova terra')}curZone=z;banner(ZONES[z].n);hud();save()}
+ const z=zoneOfY(P.y);if(z!==curZone){S.zv=S.zv||{};if(!S.zv[z]){S.zv[z]=1;lvlSnap(z);if(z>0)gainXP(200,'nuova terra')}curZone=z;banner(ZONES[z].n);hud();autoSave(true)}
  summonCheck();try{eyeTick()}catch(e){}{const am=AMULETS.find(a=>(!a.hidden||(a.hidden==='boss'&&S.won))&&(!a.col||(S.nyxDone&&S.items&&S.items.occhio))&&!amuHas(a)&&Math.abs(a.x-P.x)<=1&&Math.abs(a.y-P.y)<=1);if(am){collectAmulet(am)}}
  {const now=performance.now(),fz=FOUNT[z];if(fz&&Math.abs(P.x-fz[0])<=3&&Math.abs(P.y-fz[1])<=3&&now-(onStep.fb||0)>9000&&teamFull()){onStep.fb=now;toast('💧 La tua squadra è già in piena forma: non hai bisogno di ricaricarti.')}else if(fz&&Math.abs(P.x-fz[0])<=3&&Math.abs(P.y-fz[1])<=3&&now-(onStep.fb||0)>9000){onStep.fb=now;fountFX(fz[0],fz[1]);bigBeam(fz[0],fz[1],'#7fe9ff');S.team.forEach(m=>m.hp=stats(m).hp);S.kaiHp=10;sfx('heal');setTimeout(()=>sfx('level'),300);toast('✨ La sorgente magica ristora la tua squadra!');save()}
   const mg=MAGIC.find(m=>Math.abs(P.x-m.x)<=2&&Math.abs(P.y-m.y)<=2);if(mg&&now-(onStep.mb||0)>9000){onStep.mb=now;bigBeam(mg.x,mg.y,'#a6ff7a');sfx('heal')}}
@@ -6517,7 +6517,7 @@ function onStep(){
  if(c==='F'){S.team.forEach(m=>m.hp=stats(m).hp);S.respawn=[P.x,P.y];toast('✨ La sorgente magica ristora la tua squadra!');sfx('heal');save()}
  if(checkLOS())return;
  if(c===','&&calm===0&&!nearRoad(P.x,P.y,2)&&!(S.repel&&Date.now()<S.repel)&&R()<(S.bait>0?.3:.12)){wildEncounter();return}
- if(steps%30===0)save();
+ 
 }
 function checkLOS(){for(const n of NPCS){if((n.kind!=='trainer'&&n.kind!=='guard')||S.defeated[n.id])continue;const[dx,dy]=DV[n.dir];
  for(let k=1;k<=4;k++){const x=n.x+dx*k,y=n.y+dy*k;if(blocked(x,y))break;if(x===P.x&&y===P.y){fightNpc(n,true);return true}if(npcAt(x,y))break}}return false}
@@ -7520,8 +7520,8 @@ function showComic(name){return new Promise(res=>{
  o.onclick=()=>{sfx('click');i++;if(i>=P.length){o.remove();res()}else draw()};draw()})}
 // salvataggio automatico
 let lastAuto=0;function autoSave(force){if(window.__TEST)return;if(!S||!S.team||!S.team.length||mode==='battle')return;const n=performance.now();if(!force&&n-lastAuto<4000)return;lastAuto=n;save();const e=document.getElementById('asave');if(e){e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}}
-setInterval(()=>{if(mode==='world')autoSave()},20000);
-addEventListener('pagehide',()=>{try{if(S&&S.team&&S.team.length)save()}catch(e){}});
+setInterval(()=>{},60000);
+addEventListener('pagehide',()=>{try{if(S&&S.team&&S.team.length)save()}catch(e){}});document.addEventListener('visibilitychange',()=>{try{if(document.hidden&&S&&S.team&&S.team.length)save()}catch(e){}});
 
 async function newGame(){musicTrack("world");
  S=newState();S.respawn=FOUNT[0];placePlayer();mode='busy';
