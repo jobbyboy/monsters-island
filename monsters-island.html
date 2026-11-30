@@ -308,7 +308,7 @@ body.shake #battle,body.shake #world{animation:shk .45s linear 2}@keyframes shk{
 #ba{right:0!important;top:0!important;left:auto!important;bottom:auto!important}
 #bb{left:0!important;bottom:0!important;top:auto!important;right:auto!important}
 .rb.on{background:rgba(255,255,255,.3)!important}
-body:has(#modal:not(.hidden)) #abtns,body:has(#mmap.big) #abtns{z-index:45!important}body:has(#modal:not(.hidden)) #ba,body:has(#mmap.big) #ba{visibility:hidden}
+body:has(#modal:not(.hidden)) #abtns,body:has(#mmap.big) #abtns,body:has(#pausebox) #abtns,body:has(#lorescroll) #abtns{z-index:95!important}body:has(#modal:not(.hidden)) #ba,body:has(#mmap.big) #ba,body:has(#pausebox) #ba,body:has(#lorescroll) #ba{visibility:hidden}
 </style>
 <style id="fantasyui">
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cinzel+Decorative:wght@700&display=swap');
@@ -5049,10 +5049,13 @@ let MAGIC=[],AMULETS=[],LAKES=[],BRIDGES=[],SUMMON=null;
 function bridgeY(x,y){for(const B of BRIDGES){const u=B.ax==='x'?x:y,w=B.ax==='x'?y:x;if(Math.abs(w-B.c)>1.3||u<B.a0||u>B.a1)continue;return B.G?B.G((u-B.a0)/B.len):0}return 0}let MAP=[],NPCS=[],FOUNT=[],HOUSES=[],FOUNTS=[],LOOT=[];
 const zoneOfY=y=>clamp(NZ-1-Math.floor((y-TOPX)/ZH),0,NZ-1);const mmY0=z=>z===NZ-1?0:((NZ-1-z)*ZH+TOPX)+TOPX,mmZH=z=>z===NZ-1?ZH+TOPX:ZH;
 const VILLAGER_LINES=[['Nell\'erba alta si nascondono le creature selvatiche. Più sono rari, più sono difficili da catturare!'],['Se la tua creatura è stanca, bevi alla fontana della piazza: cura tutta la squadra.'],['I Guardiani aspettano in fondo a ogni terra, davanti al cancello. Battili per passare oltre!'],['I sentieri laterali portano ai domatori più forti. E a più esperienza!'],['Ogni creatura cresce lottando: diventa più grossa, più feroce e impara nuovi attacchi.'],['Dicono che le creature leggendarie si facciano vedere solo a chi esplora ogni angolo dell\'isola...']];
-const HPATH=new Set(),HSIGNS=[];
+const HPATH=new Set(),HSIGNS=[],HYARDF=[];
 function housePath(h){const sx=h.door[0],sy=h.door[1]+1,ok=(x,y)=>{const c=MAP[y]&&MAP[y][x];return (c==='.'||c===','||c==='f'||c==='T'||c==='M'||c==='R')&&!houseAt(x,y)&&!NPCS.some(n=>n.x===x&&n.y===y)},isR=(x,y)=>{const c=MAP[y]&&MAP[y][x];return c==='='||c==='G'};
  const prev=new Map([[sx+','+sy,null]]);let Q=[[sx,sy,0]],end=null;while(Q.length&&!end){const[x,y,d]=Q.shift();if(d>26)break;const dirs=[[0,1],[1,0],[-1,0],[0,-1]];for(const[a,b]of dirs){const nx=x+a,ny=y+b,k=nx+','+ny;if(prev.has(k))continue;if(isR(nx,ny)&&!HPATH.has(k)){end=[x,y];prev.set(k,x+','+y);break}if(!ok(nx,ny)||zoneOfY(ny)!==zoneOfY(sy))continue;prev.set(k,x+','+y);Q.push([nx,ny,d+1])}}
  if(!end)return;let k=end[0]+','+end[1];const cells=[];while(k){cells.push(k);k=prev.get(k)}cells.forEach(k=>{const[x,y]=k.split(',').map(Number);MAP[y][x]='=';HPATH.add(k)});
+ const yard=[];for(let yy=sy;yy<=sy+1;yy++)for(let xx=sx-2;xx<=sx+2;xx++){const k=xx+','+yy;if(HPATH.has(k))continue;if(ok(xx,yy)){MAP[yy][xx]='=';HPATH.add(k);yard.push([xx,yy])}}
+ {const isY=(x,y)=>HPATH.has(x+','+y);for(let xx=sx-2;xx<=sx+2;xx++){const fy=sy+2;if(!isY(xx,sy+1)||isY(xx,fy)||!ok(xx,fy))continue;HYARDF.push({x:xx,y:fy,horiz:true,dx:0,dy:1})}}
+ {const cand=[[sx-2,sy+1],[sx+2,sy+1],[sx-2,sy],[sx+2,sy]].find(([x,y])=>yard.some(c=>c[0]===x&&c[1]===y)&&!HPATH.has(x+','+(y+1)));if(cand){HSIGNS.push({h,x:cand[0],y:cand[1]});return}}
  const pc=cells.slice().reverse().map(k=>k.split(',').map(Number));let sxS=null;for(const i of[2,3,1,4]){const c=pc[i];if(!c)continue;sxS=[[c[0]+1,c[1]],[c[0]-1,c[1]],[c[0],c[1]+1],[c[0],c[1]-1]].find(([x,y])=>ok(x,y)&&!HPATH.has(x+','+y)&&!(Math.abs(x-sx)<=1&&y<=sy+1));if(sxS)break}if(sxS)HSIGNS.push({h,x:sxS[0],y:sxS[1]})}
 
 const HOUSE_INFO={astronomo:['Casa dell\'Astronomo',['Qui viveva un sognatore che guardava le stelle ogni notte.','Dentro: un grande cannocchiale e vecchi appunti sul cielo.']],tavola:['Casa del Cartografo',['La casa di chi ha disegnato le strade di Monster Island.','Dentro: una mappa dell\'isola da consultare.']],camera:['Casa del Viandante',['Un rifugio caldo per chi è in viaggio.','Dentro: un letto dove riposare e rimettere in forze la squadra.']],alchimista:['Bottega dell\'Alchimista',['Odore di erbe e fumo verde dalla finestra...','Dentro: un calderone ribollente e scaffali pieni di libri.']],biblioteca:['Biblioteca del Saggio',['Il saggio del villaggio custodisce qui i suoi libri.','Dentro: librerie piene di storie e segreti dell\'isola.']]};
@@ -5594,6 +5597,7 @@ strip(cx-2.45,K[1]+13,1.3,5.6,0);strip(cx+2.45,K[1]+13,1.3,5.6,0);strip(cx,K[1]+
     if(hit){let k=prev.get(hit);while(k){if(done.has(k)){done.delete(k);DECOBLK.delete(k)}if(k===tx+','+ty)break;k=prev.get(k)}grow(tx,ty)}}
    const keep=o=>done.has(o.x+','+o.y);for(const L of[SQ,PT]){const f=L.filter(keep);L.length=0;f.forEach(o=>L.push(o))}}
   {const M_=new Map();SQ.forEach(o=>M_.set(o.x+','+o.y,o));const seen=new Set(),rm=new Set();SQ.forEach(o=>{const k0=o.x+','+o.y;if(seen.has(k0))return;const comp=[],q=[o];seen.add(k0);while(q.length){const c=q.pop();comp.push(c);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!a&&!b)continue;const nk=(c.x+a)+','+(c.y+b),n=M_.get(nk);if(n&&!seen.has(nk)){seen.add(nk);q.push(n)}}}if(comp.length<3)comp.forEach(c=>rm.add(c))});if(rm.size){const f=SQ.filter(o=>!rm.has(o));rm.forEach(o=>{done.delete(o.x+','+o.y);DECOBLK.delete(o.x+','+o.y)});SQ.length=0;f.forEach(o=>SQ.push(o));window.__FENCERM=rm.size}}
+  HYARDF.forEach(o=>{const k=o.x+','+o.y;if(done.has(k)||DECOBLK.has(k)||LOOT.some(l=>l.x===o.x&&l.y===o.y))return;done.add(k);DECOBLK.add(k);SQ.push(Object.assign({},o))});
   {const FS=new Map();SQ.forEach(o=>FS.set(o.x+','+o.y+','+o.horiz,o));const isFe=(x,y,h)=>FS.has(x+','+y+','+h);
    SQ.forEach(o=>{let a0=-.5,a1=.5;const off=.38;const FV=[...FS.values()];
     if(o.horiz){for(const e of[-1,1]){if(isFe(o.x+e,o.y,true))continue;let p=null;for(const sy of[0,-1,1]){p=FS.get((o.x+e)+','+(o.y+sy)+',false')||FS.get(o.x+','+(o.y+sy)+',false');if(p&&p!==o)break;p=null}if(p){const lx=p.x-p.dx*off-o.x;if(e<0&&lx<-.05&&lx>-1.3)a0=lx;if(e>0&&lx>.05&&lx<1.3)a1=lx}}o.cx=o.x+(a0+a1)/2;o.cz=o.y-o.dy*off}
@@ -6459,6 +6463,7 @@ function pressA(){if(window.__fishTira){window.__fishTira();return}sfx('click');
  if(HIN&&mode==='house'){houseA();return}
  if(mode==='world'&&!P.moving){const[dx,dy]=DV[P.dir];const n=npcAt(P.x+dx,P.y+dy);if(!n&&extraA())return;if(n)interact(n);else{const ch=chestAt(P.x+dx,P.y+dy)||LOOT.find(q=>q.chest&&!S.picked[q.id]&&Math.abs(q.x-P.x)<=1&&Math.abs(q.y-P.y)<=1);if(ch){openChest(ch);return}const h=houseAt(P.x+dx,P.y+dy);if(h)enterHouse(h)}}}
 function pressB(){sfx('click');if(dlgWait){const f=dlgWait;dlgWait=null;f();return}if(msgWait){msgWait();return}
+ {const ls=document.querySelector('#lorescroll .lsx');if(ls){ls.click();return}const pz=$('pausebox');if(pz){pzClose();return}}
  {const mm=$('mmap');if(mm&&mm.classList.contains('big')){mm.classList.remove('big');if(mode==='busy'&&mm._m){mode='world';mm._m=0}return}}
  if(!$('modal').classList.contains('hidden')&&modalClosable){closeModal();return}
  if(B&&backFn){backFn()}}
