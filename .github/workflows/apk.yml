@@ -97,3 +97,34 @@ jobs:
         with:
           tag_name: ultima
           files: windows/dist/MonstersIsland-Setup.exe
+
+  steam:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Prepara il gioco (versione Steam, tutto dentro il programma)
+        shell: bash
+        run: |
+          mkdir -p windows/game
+          curl -sSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o windows/game/three.min.js
+          sed 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' index.html > windows/game/index.html
+          echo steam > windows/steam.txt
+      - name: Compila la cartella per Steam
+        working-directory: windows
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm install --no-audit --no-fund
+          npx electron-builder --win dir --publish never
+          cd dist/win-unpacked && 7z a -tzip ../../../MonstersIsland-Steam-Windows.zip . > /dev/null
+          ls -la ../../../MonstersIsland-Steam-Windows.zip
+      - name: Pubblica lo zip per Steam
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ultima
+          files: MonstersIsland-Steam-Windows.zip

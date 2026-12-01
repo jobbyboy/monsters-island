@@ -6,6 +6,8 @@ const https = require('https');
 
 const BASE = 'https://github.com/rottenspace/monsters-island/releases/download/ultima/';
 const SHELL = 1; // versione del programma Windows: aumentarla solo quando cambia questo file
+// Versione Steam: il gioco è dentro il programma e lo aggiorna Steam (niente download da GitHub)
+const STEAM = fs.existsSync(path.join(__dirname, 'steam.txt'));
 
 function get(url, onProgress, redirects = 0) {
   return new Promise((resolve, reject) => {
@@ -57,6 +59,13 @@ async function updateThenStart() {
   }, 700);
 }
 
+function confirmQuit(e) {
+  // il gioco chiede conferma se ci sono progressi non salvati
+  const { dialog } = require('electron');
+  const r = dialog.showMessageBoxSync(win, { type: 'question', buttons: ['Esci senza salvare', 'Annulla'], defaultId: 1, cancelId: 1, title: 'Monsters Island', message: 'Uscire senza salvare?', detail: 'Hai dei progressi non salvati. Per salvare apri il menu Pausa (tasto P) e premi «Salva i tuoi progressi».' });
+  if (r === 0) e.preventDefault();
+}
+
 app.whenReady().then(() => {
   win = new BrowserWindow({
     width: 1280, height: 720, minWidth: 800, minHeight: 450, backgroundColor: '#1a1008',
@@ -64,7 +73,11 @@ app.whenReady().then(() => {
     webPreferences: { contextIsolation: true, webSecurity: false }
   });
   win.setMenuBarVisibility(false);
+  win.webContents.setUserAgent(win.webContents.getUserAgent() + ' MonstersIslandDesktop' + (STEAM ? ' Steam' : ''));
+  win.webContents.on('will-prevent-unload', confirmQuit);
+  if (STEAM) win.setFullScreen(true);
   win.webContents.on('before-input-event', (e, input) => { if (input.type === 'keyDown' && input.key === 'F11') win.setFullScreen(!win.isFullScreen()); });
-  win.loadFile(path.join(__dirname, 'splash.html')).then(updateThenStart);
+  if (STEAM) win.loadFile(path.join(__dirname, 'game', 'index.html'));
+  else win.loadFile(path.join(__dirname, 'splash.html')).then(updateThenStart);
 });
 app.on('window-all-closed', () => app.quit());
