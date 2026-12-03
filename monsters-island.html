@@ -5496,6 +5496,8 @@ function monCry(id,kind){try{if(!AU.ctx||!AU.on)return;const A=AU.ctx,BUS=AU.sfx
   croak:{f0:75,c:[1.05,1.,.85],sub:.6,nz:.2,nf:600,rough:60,rd:.95,dist:4.5,F:[330,800,1900],lp:500,body:.9},
   squeal:{f0:520,c:[.9,1.5,1],sub:.2,nz:.3,nf:2800,rough:46,rd:.55,dist:3,F:[1200,2500,3700],lp:2100,body:.3},
   groan:{f0:58,c:[.9,1.2,.75],sub:.6,nz:.3,nf:500,rough:14,rd:.9,dist:4.5,F:[260,640,1500],lp:420,body:1}}[cat];
+ if(cat==='squeal'){/* ratto vero: squittii brevi e acuti, mai una voce lunga */const Q={f0:1500,sub:0,nz:.5,nf:4200,rough:110,rd:.6,dist:2.5,F:[2600,4200,6000],lp:5200,body:.15,att:.008,v:fnt?.32:.4,fopen:1,jit:.02};const n=fnt?2:3+(rn()*2|0);let tt=t0;for(let k=0;k<n;k++){const d=(fnt&&k===n-1)?.16:.05+rn()*.035;voice(tt,d,Object.assign({},Q,{c:fnt&&k===n-1?[1,1.05,.6]:[1.15,1.25,.85],pk:.25,f0:Q.f0*(1+rn()*.25)}));tt+=d+.035+rn()*.04}return}
+ if(cat==='groan'){V.rough=32;V.rd=.85;V.c=[1,1.1,.8]}
  if(fnt){V.f0*=.78;V.c=[1.05,.95,.55]}voice(t0,D,Object.assign({pk:.3,att:atk?.03:.06,v:fnt?.42:.5,fopen:1},V));
 }catch(e){console.warn('cry',e)}}
 function sfx(k,arg){if(!AU.ctx||!AU.on)return;const A=AU.ctx,t=A.currentTime+.01,B=AU.sfxBus,sq=BIT8?'square':'triangle';
