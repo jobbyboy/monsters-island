@@ -5195,7 +5195,7 @@ function genWorld(){LAKES=[];SUMMON=null;
   if(z===NZ-1){const Y0=y0;{const y0=Y0+12;const FW=y0+42,BW=y0+13,CL=GX-20,CR=GX+20,AX=GX,AY=BW-41;
    for(let y=Y0-TOPX;y<BW;y++)for(let x=1;x<W-1;x++)MAP[y][x]=(x<=2||x>=W-3||(!SEARING&&y<=Y0-TOPX+1)||y===BW-1||(SEARING&&y<30&&((x-GX)/48.6)**2+((y-30)/57.6)**2>1))?'#':'a';
    for(let y=AY+5;y<BW;y++)for(let x=GX-1;x<=GX+1;x++)MAP[y][x]='=';
-   {const FY=BW-21,JY=FY;for(let x=GX-13;x<=GX+13;x++)MAP[JY][x]='=';for(let yy=FY-2;yy<=FY+2;yy++)for(let xx=GX-15;xx<=GX-11;xx++)MAP[yy][xx]=(Math.abs(yy-FY)<=1&&Math.abs(xx-GX+13)<=1)?'F':'=';FOUNTS.push([GX-13,FY]);MAGIC.push({id:'MGsanct',x:GX+13,y:FY,z,castle:1,big:1});window.__SFY=FY}
+   {const FY=BW-21,JY=FY;for(let x=GX-13;x<=GX+13;x++)MAP[JY][x]='=';for(let yy=FY-2;yy<=FY+2;yy++)for(let xx=GX-15;xx<=GX-11;xx++)MAP[yy][xx]=(Math.abs(yy-FY)<=1&&Math.abs(xx-GX+13)<=1)?'F':'=';FOUNTS.push([GX-13,FY]);{const TX=GX+14;for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const r=Math.sqrt(dx*dx*.9+dy*dy*1.15),lim=3.6+.6*Math.sin(Math.atan2(dy,dx)*3+1.3)+.35*Math.sin(Math.atan2(dy,dx)*5);if(r<=lim&&MAP[FY+dy]&&MAP[FY+dy][TX+dx]!=='#')MAP[FY+dy][TX+dx]='='}}MAGIC.push({id:'MGsanct',x:GX+14,y:FY,z,castle:1,big:1});window.__SFY=FY}
    for(let y=BW;y<=y0+49;y++)for(let x=CL-2;x<=CR+2;x++)MAP[y][x]='.';
    for(let y=BW+1;y<FW;y++)for(let x=CL+1;x<CR;x++)MAP[y][x]='c';
    for(let x=CL;x<=CR;x++){MAP[BW][x]='#';MAP[FW][x]='#'}for(let y=BW;y<=FW;y++){MAP[y][CL]='#';MAP[y][CR]='#'}
