@@ -5387,13 +5387,14 @@ function tone(t,f,dur,o){const A=AU.ctx;o=o||{};const os=A.createOscillator(),g=
  let node=os;if(o.lp){const f2=A.createBiquadFilter();f2.type='lowpass';f2.frequency.value=o.lp;os.connect(f2);node=f2}node.connect(g);g.connect(o.bus||AU.bus);os.start(t);os.stop(t+dur+.05)}
 function footSfx(t){try{const A=AU.ctx,BUS=AU.sfxBus;if(!A||!BUS)return;if(!AU.nzb){const L=A.sampleRate*2,b=A.createBuffer(1,L,A.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<L;i++){const w=Math.random()*2-1;l=l*.97+w*.03;d[i]=w}AU.nzb=b}
  let run=false;try{run=typeof isRun==='function'&&isRun()}catch(e){}const R=Math.random;let surf='grass';try{if(typeof HIN!=='undefined'&&HIN)surf='wood';else{const c=MAP[P.ty!=null?P.ty:P.y]&&MAP[P.ty!=null?P.ty:P.y][P.tx!=null?P.tx:P.x];if('=PbGq'.includes(c))surf='stone';else if(c===','||c==='s'||c==='~')surf='sand'}}catch(e){}
- const V=(run?1.15:1)*(.85+R()*.3)*.5;const out=A.createGain();out.gain.value=V;out.connect(BUS);
+ const V=(run?1.15:1)*(.88+R()*.24)*.45;const out=A.createGain();out.gain.value=V;out.connect(BUS);
  const nz=(t0,d,ft,f,q,v,att,f2)=>{const s=A.createBufferSource();s.buffer=AU.nzb;const bf=A.createBiquadFilter();bf.type=ft;bf.frequency.setValueAtTime(f*(.9+R()*.2),t0);if(f2)bf.frequency.exponentialRampToValueAtTime(f2,t0+d);bf.Q.value=q;const g=A.createGain();g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+att);g.gain.exponentialRampToValueAtTime(.0005,t0+d);s.connect(bf);bf.connect(g);g.connect(out);s.start(t0,R()*1.5);s.stop(t0+d+.03)};
  const thud=(t0,f,d,v)=>{const o=A.createOscillator();o.type='sine';o.frequency.setValueAtTime(f,t0);o.frequency.exponentialRampToValueAtTime(f*.45,t0+d);const g=A.createGain();g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.006);g.gain.exponentialRampToValueAtTime(.0005,t0+d);o.connect(g);g.connect(out);o.start(t0);o.stop(t0+d+.02)};
- if(surf==='grass'){nz(t,run?.11:.14,'bandpass',2600,.8,.045,.03,1800);nz(t+.015,run?.08:.1,'highpass',4500,.7,.018,.025);if(R()<.5)nz(t+.05,.07,'bandpass',3800,1.5,.01,.02)}
- else if(surf==='stone'){thud(t,240,.025,.018);nz(t,.04,'bandpass',2300,1.2,.04,.002,1500);for(let i=0;i<2;i++)nz(t+.012+i*(.014+R()*.01),.018,'bandpass',3200+R()*1800,2.5,.012,.002)}
- else if(surf==='sand'){nz(t,run?.1:.13,'bandpass',1500,.9,.04,.02,900);for(let i=0;i<4;i++)nz(t+.01+i*.02,.02,'bandpass',2500+R()*1500,2,.01,.003)}
- else{thud(t,260,.03,.02);nz(t,.04,'bandpass',1400,1.5,.03,.003,800)}
+ const soft=A.createBiquadFilter();soft.type='lowpass';soft.frequency.value=surf==='grass'?2600:2200;soft.Q.value=.5;soft.connect(BUS);out.disconnect();out.connect(soft);
+ if(surf==='grass'){nz(t,run?.14:.18,'bandpass',1900,.6,.03,.045,1300);if(R()<.4)nz(t+.04,.12,'bandpass',2400,.8,.008,.04)}
+ else if(surf==='stone'){nz(t,.07,'bandpass',1500,.8,.032,.012,900);thud(t,200,.04,.008)}
+ else if(surf==='sand'){nz(t,run?.12:.16,'bandpass',1200,.7,.03,.035,800)}
+ else{nz(t,.07,'bandpass',1100,1,.028,.012,700);thud(t,220,.04,.008)}
 }catch(e){}}
 function noiseHit(t,dur,o){const A=AU.ctx;o=o||{};const s=A.createBufferSource();s.buffer=AU.noise;const f=A.createBiquadFilter();f.type=o.ft||'bandpass';f.frequency.setValueAtTime(o.f||1200,t);if(o.fto)f.frequency.exponentialRampToValueAtTime(o.fto,t+dur);f.Q.value=o.q||1;const g=A.createGain();g.gain.setValueAtTime(o.v||.3,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(f);f.connect(g);g.connect(o.bus||AU.sfxBus);s.start(t);s.stop(t+dur+.05)}
 // --- musica: progressioni minori misteriose; varia per tema (giorno, notte, 8-bit) e per lotta ---
