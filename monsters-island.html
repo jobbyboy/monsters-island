@@ -5468,7 +5468,7 @@ function monCry(id,kind){try{if(!AU.ctx||!AU.on)return;const A=AU.ctx,BUS=AU.sfx
   const lo=A.createBiquadFilter();lo.type='lowpass';lo.frequency.value=(o.lp||900)*big;const lg=A.createGain();lg.gain.value=o.body??.5;ws.connect(lo);lo.connect(lg);lg.connect(fsum);
   fsum.connect(env);env.connect(out)};
  const hiss=(t,d,v,f,rat)=>{const n=noise(t,d),hp=A.createBiquadFilter();hp.type='highpass';hp.frequency.value=f||2500;const bp=A.createBiquadFilter();bp.type='peaking';bp.frequency.value=(f||2500)*2.2;bp.gain.value=8;const env=A.createGain();env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(v,t+.06);env.gain.setValueAtTime(v*.8,t+d*.7);env.gain.exponentialRampToValueAtTime(.0005,t+d);n.connect(hp);hp.connect(bp);let s=bp;if(rat){const am=A.createGain();am.gain.value=.4;const l=A.createOscillator();l.type='square';l.frequency.value=rat;const lg=A.createGain();lg.gain.value=.6;l.connect(lg);lg.connect(am.gain);l.start(t);l.stop(t+d+.05);bp.connect(am);s=am}s.connect(env);env.connect(out)};
- const D=atk?.28+rn()*.08:.48+rn()*.14;if(monCry.last&&A.currentTime-monCry.last<.35)return;monCry.last=A.currentTime;
+ const fnt=kind==='faint';const D=atk?.28+rn()*.08:fnt?.6:.48+rn()*.14;if(monCry.last&&A.currentTime-monCry.last<.35)return;monCry.last=A.currentTime;
  const V={roar:{f0:95,c:atk?[1.1,1.4,.8]:[.85,1.35,.7],sub:.5,nz:.35,nf:900,rough:28,rd:.7,dist:4.5,F:[480,1050,2400],lp:700,body:.7},
   growl:{f0:120,c:[1.15,1.05,.8],sub:.45,nz:.35,nf:1100,rough:34,rd:.8,dist:4,F:[520,1150,2500],lp:800,body:.7},
   screech:{f0:700,c:[.95,1.4,.8],sub:.15,nz:.25,nf:3200,rough:50,rd:.4,dist:3,F:[1400,2800,4100],lp:2400,body:.3},
@@ -5477,7 +5477,7 @@ function monCry(id,kind){try{if(!AU.ctx||!AU.on)return;const A=AU.ctx,BUS=AU.sfx
   croak:{f0:75,c:[1.05,1.,.85],sub:.6,nz:.2,nf:600,rough:60,rd:.95,dist:4.5,F:[330,800,1900],lp:500,body:.9},
   squeal:{f0:520,c:[.9,1.5,1],sub:.2,nz:.3,nf:2800,rough:46,rd:.55,dist:3,F:[1200,2500,3700],lp:2100,body:.3},
   groan:{f0:58,c:[.9,1.2,.75],sub:.6,nz:.3,nf:500,rough:14,rd:.9,dist:4.5,F:[260,640,1500],lp:420,body:1}}[cat];
- voice(t0,D,Object.assign({pk:.3,att:atk?.03:.06,v:.5,fopen:1},V));
+ if(fnt){V.f0*=.78;V.c=[1.05,.95,.55]}voice(t0,D,Object.assign({pk:.3,att:atk?.03:.06,v:fnt?.42:.5,fopen:1},V));
 }catch(e){console.warn('cry',e)}}
 function sfx(k,arg){if(!AU.ctx||!AU.on)return;const A=AU.ctx,t=A.currentTime+.01,B=AU.sfxBus,sq=BIT8?'square':'triangle';
  if(k==='roar'){const big=arg||1;[0,.03].forEach((d,j)=>{const o=A.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(150*big+j*7,t+d);o.frequency.linearRampToValueAtTime(240*big,t+d+.25);o.frequency.exponentialRampToValueAtTime(55,t+d+1.3);const lf=A.createOscillator(),lg=A.createGain();lf.frequency.value=28;lg.gain.value=40;lf.connect(lg);lg.connect(o.frequency);const f=A.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(1800,t);f.frequency.exponentialRampToValueAtTime(300,t+1.4);const g=A.createGain();g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.5,t+d+.12);g.gain.exponentialRampToValueAtTime(.0008,t+d+1.45);o.connect(f);f.connect(g);g.connect(B);o.start(t+d);lf.start(t+d);o.stop(t+d+1.5);lf.stop(t+d+1.5)});noiseHit(t,1.3,{f:700,fto:180,q:.7,v:.55,ft:'bandpass'});return}
@@ -7138,7 +7138,7 @@ async function soloTurn(act){const e=EA(),st=stats(e);
  if(B.over)return;
  if(await bindSkip())return;
  if(R()<.1){await msg(nm(e)+' scappa via!',1200);B.over='run';return}
- await turnPause('p');await msg(nm(e)+' ti attacca!',700);monCry(e.id,'attack');for(let i=0;i<=8;i++){AN.e.lunge=Math.sin(i/8*Math.PI);await sleep(30)}AN.e.lunge=0;
+ await turnPause('p');await msg(nm(e)+' ti attacca!',700);for(let i=0;i<=8;i++){AN.e.lunge=Math.sin(i/8*Math.PI);await sleep(30)}AN.e.lunge=0;
  if(R()<.25){await msg('Lo schivi per un pelo!',1000);return}
  const d=1+Math.floor(R()*2.4+e.lvl/12);S.kaiHp=Math.max(0,S.kaiHp-d);sfx('thud');lowHpCheck();if(OBJ.kai){OBJ.kai.userData.hurt=1;setTimeout(()=>{if(OBJ.kai)OBJ.kai.userData.hurt=0},350)}refresh();await msg('Ahi! Perdi '+d+(d>1?' cuori':' cuore')+'.',1000);
  if(S.kaiHp<=0){await msg('Sei troppo ferito... devi ritirarti!',1500);B.over='lose'}}
@@ -7189,7 +7189,7 @@ async function xpFill(p,amt,lines){const bar=$('pxp'),w=bar.parentNode;w.classLi
   if(p.lvl>lvl0){try{sfx('level')}catch(e){}$('plv').textContent='Lv '+p.lvl;$('plv').classList.add('lvpop');setTimeout(()=>$('plv').classList.remove('lvpop'),700);await sleep(380);bar.style.width='0%';await sleep(120)}if(p.lvl>=150)break}
  await sleep(350);w.classList.remove('xpgain');bar.style.transition=''}
 async function animAttack(side,type,mk){
- const a=AN[side];try{const at=side==='p'?(B.solo?null:PA()):EA();if(at)monCry(at.id,'attack')}catch(e){}for(let i=0;i<=6;i++){a.lunge=Math.sin(i/6*Math.PI);await sleep(22)}a.lunge=0;
+ const a=AN[side];for(let i=0;i<=6;i++){a.lunge=Math.sin(i/6*Math.PI);await sleep(22)}a.lunge=0;
  const tgt=side==='p'?'e':'p',tp=POS[tgt].clone().add(V(0,1,0));const spw=mk&&MOVESET[type]&&/[12]$/.test(mk)?+mk.slice(-1):0;if(spw)await specialFx(side,type,spw);
  for(let i=0;i<(spw?0:26);i++){const q=new THREE.Mesh(GEO.sph0,new THREE.MeshBasicMaterial({color:i%3?TYPES[type]:'#ffffff'}));q.position.copy(tp);q.scale.setScalar(.06+R()*.08);q.userData={v:V((R()-.5)*.16,R()*.14,(R()-.5)*.16),l:30};bscene.add(q);AN.parts.push(q)}
  try{const df=tgt==='p'?(B.solo?null:PA()):EA();if(df)sfx('hurt',df.id);else sfx('thud')}catch(e){}AN[tgt].shake=1;if(OBJ[tgt])flashMonster(OBJ[tgt],true);await sleep(120);if(OBJ[tgt])flashMonster(OBJ[tgt],false);await sleep(100);if(OBJ[tgt])flashMonster(OBJ[tgt],true);await sleep(100);if(OBJ[tgt])flashMonster(OBJ[tgt],false);AN[tgt].shake=0;
@@ -7202,7 +7202,7 @@ async function throwStone(miss){const st=new THREE.Mesh(new THREE.DodecahedronGe
  await new Promise(r=>{const f=()=>{const k=Math.min(1,(performance.now()-t0)/T);st.position.lerpVectors(a,b,k);st.position.y+=Math.sin(k*Math.PI)*1.3;st.rotation.x+=.35;st.rotation.z+=.25;if(k<1)requestAnimationFrame(f);else r()};f()});
  bscene.remove(st);st.geometry.dispose()}
 async function monIn(s){const p0=POS[s];try{sfx('whoosh')}catch(e){}const col=s==='e'?'#ffcf7a':'#9fd8ff';for(let i=0;i<22;i++){const q=new THREE.Mesh(GEO.sph0,new THREE.MeshBasicMaterial({color:i%3?col:'#ffffff',transparent:true}));q.position.copy(p0).add(V((Math.random()-.5)*.6,.2+Math.random()*.4,(Math.random()-.5)*.6));q.scale.setScalar(.05+Math.random()*.07);const a=Math.random()*6.28;q.userData={v:V(Math.cos(a)*.08,.04+Math.random()*.1,Math.sin(a)*.08),l:26};bscene.add(q);AN.parts.push(q)}const t0=performance.now();await new Promise(r=>{const f=()=>{const k=Math.min(1,(performance.now()-t0)/420);AN[s].scale=k<.75?k/.75*1.12:1.12-(k-.75)/.25*.12;if(k<1)requestAnimationFrame(f);else{AN[s].scale=1;r()}};f()});try{const m=s==='e'?EA():PA();if(m)monCry(m.id,'appear')}catch(e){}}
-async function animFaint(s){for(let i=0;i<=12;i++){AN[s].sink=i*.1;AN[s].scale=1-i/14;await sleep(28)}AN[s].scale=0}
+async function animFaint(s){try{const fm=s==='e'?EA():PA();if(fm)monCry(fm.id,'faint')}catch(e){}for(let i=0;i<=12;i++){AN[s].sink=i*.1;AN[s].scale=1-i/14;await sleep(28)}AN[s].scale=0}
 function calcDmg(a,d,mv){const As=stats(a),Ds=stats(d);const base=((2*a.lvl/5+2)*mv.p*As.atk/Ds.def)/50+2;const stab=SP[a.id].el.includes(mv.t)?1.5:1;const e=effVs(mv.t,SP[d.id].el);const crit=R()<.0625?1.5:1;return{d:Math.max(1,Math.round(base*stab*e*crit*(.85+R()*.15)*BATTLE_K)),e,crit}}const BATTLE_K=.5;
 function enemyChoose(e,p){const ms=e.moves;if(e.hp<stats(e).hp*.35&&ms.includes('cura')){B.heals=B.heals||0;const wild=!B.trainer;if(B.heals<(wild?1:2)&&R()<(wild?.3:.5)){B.heals++;return'cura'}}
  if(R()<.7){let best=ms[0],bv=-1;for(const k of ms){const mv=MOVES[k];if(!mv.p)continue;const v=mv.p*effVs(mv.t,SP[p.id].el)*(SP[e.id].el.includes(mv.t)?1.5:1)*mv.a/100;if(v>bv){bv=v;best=k}}return best}
