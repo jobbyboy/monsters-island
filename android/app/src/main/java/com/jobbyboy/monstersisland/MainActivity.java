@@ -99,21 +99,21 @@ public class MainActivity extends Activity {
     private static final java.util.Map<String,String[]> TXT=new java.util.HashMap<>();
     static {
         // ordine: it, en, es, fr, de
-        TXT.put("chk",new String[]{"Controllo aggiornamenti…","Checking for updates…","Buscando actualizaciones…","Recherche de mises à jour…","Suche nach Updates…"});
-        TXT.put("newv",new String[]{"Scarico la nuova versione del gioco…","Downloading the new game version…","Descargando la nueva versión del juego…","Téléchargement de la nouvelle version du jeu…","Neue Spielversion wird geladen…"});
-        TXT.put("eng",new String[]{"Preparo il motore 3D…","Preparing the 3D engine…","Preparando el motor 3D…","Préparation du moteur 3D…","3D-Engine wird vorbereitet…"});
-        TXT.put("dl",new String[]{"Scarico l'aggiornamento…","Downloading update…","Descargando actualización…","Téléchargement de la mise à jour…","Update wird geladen…"});
-        TXT.put("done",new String[]{"Aggiornamento completato!","Update complete!","¡Actualización completada!","Mise à jour terminée !","Update abgeschlossen!"});
-        TXT.put("latest",new String[]{"Hai già l'ultima versione","You already have the latest version","Ya tienes la última versión","Vous avez déjà la dernière version","Du hast bereits die neueste Version"});
-        TXT.put("offline",new String[]{"Nessuna connessione: avvio la versione salvata","No connection: starting the saved version","Sin conexión: iniciando la versión guardada","Pas de connexion : lancement de la version enregistrée","Keine Verbindung: gespeicherte Version wird gestartet"});
-        TXT.put("nt",new String[]{"Nuova app disponibile","New app available","Nueva app disponible","Nouvelle application disponible","Neue App verfügbar"});
-        TXT.put("nm",new String[]{"Questa volta serve reinstallare l'app di Monsters Island. Vuoi scaricarla adesso? I salvataggi restano.","This time Monsters Island needs to be reinstalled. Download it now? Your saves will be kept.","Esta vez hay que reinstalar Monsters Island. ¿Quieres descargarla ahora? Tus partidas se conservan.","Cette fois, il faut réinstaller Monsters Island. La télécharger maintenant ? Vos sauvegardes sont conservées.","Diesmal muss Monsters Island neu installiert werden. Jetzt herunterladen? Deine Spielstände bleiben erhalten."});
-        TXT.put("upd",new String[]{"Aggiorna all'ultima versione","Update to the latest version","Actualizar a la última versión","Mettre à jour","Auf neueste Version aktualisieren"});
-        TXT.put("later",new String[]{"Più tardi","Later","Más tarde","Plus tard","Später"});
+        TXT.put("chk",new String[]{"Controllo aggiornamenti…","Checking for updates…","Buscando actualizaciones…","Recherche de mises à jour…","Suche nach Updates…","Procurando atualizações…","アップデートを確認中…","업데이트 확인 중…","正在检查更新…"});
+        TXT.put("newv",new String[]{"Scarico la nuova versione del gioco…","Downloading the new game version…","Descargando la nueva versión del juego…","Téléchargement de la nouvelle version du jeu…","Neue Spielversion wird geladen…","Baixando a nova versão do jogo…","新しいバージョンをダウンロード中…","새 버전을 다운로드하는 중…","正在下载新版本游戏…"});
+        TXT.put("eng",new String[]{"Preparo il motore 3D…","Preparing the 3D engine…","Preparando el motor 3D…","Préparation du moteur 3D…","3D-Engine wird vorbereitet…","Preparando o motor 3D…","3Dエンジンを準備中…","3D 엔진 준비 중…","正在准备3D引擎…"});
+        TXT.put("dl",new String[]{"Scarico l'aggiornamento…","Downloading update…","Descargando actualización…","Téléchargement de la mise à jour…","Update wird geladen…","Baixando a atualização…","アップデートをダウンロード中…","업데이트 다운로드 중…","正在下载更新…"});
+        TXT.put("done",new String[]{"Aggiornamento completato!","Update complete!","¡Actualización completada!","Mise à jour terminée !","Update abgeschlossen!","Atualização concluída!","アップデート完了！","업데이트 완료!","更新完成！"});
+        TXT.put("latest",new String[]{"Hai già l'ultima versione","You already have the latest version","Ya tienes la última versión","Vous avez déjà la dernière version","Du hast bereits die neueste Version","Você já tem a versão mais recente","すでに最新バージョンです","이미 최신 버전입니다","已是最新版本"});
+        TXT.put("offline",new String[]{"Nessuna connessione: avvio la versione salvata","No connection: starting the saved version","Sin conexión: iniciando la versión guardada","Pas de connexion : lancement de la version enregistrée","Keine Verbindung: gespeicherte Version wird gestartet","Sem conexão: iniciando a versão salva","オフライン：保存済みのバージョンで起動します","연결 없음: 저장된 버전으로 시작합니다","无网络连接：启动已保存的版本"});
+        TXT.put("nt",new String[]{"Nuova app disponibile","New app available","Nueva app disponible","Nouvelle application disponible","Neue App verfügbar","Novo app disponível","新しいアプリがあります","새 앱이 있습니다","有新版应用"});
+        TXT.put("nm",new String[]{"Questa volta serve reinstallare l'app di Monsters Island. Vuoi scaricarla adesso? I salvataggi restano.","This time Monsters Island needs to be reinstalled. Download it now? Your saves will be kept.","Esta vez hay que reinstalar Monsters Island. ¿Quieres descargarla ahora? Tus partidas se conservan.","Cette fois, il faut réinstaller Monsters Island. La télécharger maintenant ? Vos sauvegardes sont conservées.","Diesmal muss Monsters Island neu installiert werden. Jetzt herunterladen? Deine Spielstände bleiben erhalten.","Desta vez é preciso reinstalar o Monsters Island. Baixar agora? Seus jogos salvos serão mantidos.","今回はモンスターズ・アイランドの再インストールが必要です。今すぐダウンロードしますか？セーブデータは残ります。","이번에는 몬스터즈 아일랜드를 다시 설치해야 합니다. 지금 다운로드할까요? 저장 데이터는 유지됩니다.","这次需要重新安装怪兽岛。现在下载吗？你的存档会保留。"});
+        TXT.put("upd",new String[]{"Aggiorna all'ultima versione","Update to the latest version","Actualizar a la última versión","Mettre à jour","Auf neueste Version aktualisieren","Atualizar para a versão mais recente","最新バージョンに更新","최신 버전으로 업데이트","更新到最新版本"});
+        TXT.put("later",new String[]{"Più tardi","Later","Más tarde","Plus tard","Später","Mais tarde","あとで","나중에","稍后"});
     }
     private static String T(String k) {
         String l = java.util.Locale.getDefault().getLanguage();
-        int i = l.equals("it") ? 0 : l.equals("es") ? 2 : l.equals("fr") ? 3 : l.equals("de") ? 4 : 1;
+        int i = l.equals("it") ? 0 : l.equals("es") ? 2 : l.equals("fr") ? 3 : l.equals("de") ? 4 : l.equals("pt") ? 5 : l.equals("ja") ? 6 : l.equals("ko") ? 7 : l.equals("zh") ? 8 : 1;
         String[] a = TXT.get(k); return a == null ? k : a[i];
     }
 
