@@ -6231,7 +6231,7 @@ function goInside(h){if(mode!=='world')return;if(!(P.x===h.door[0]&&P.y===h.door
  else if(VAR==='tavola'){mapTable(4,4)}
  else if(VAR==='camera'){bedM(0,4);rug(4,5,2.6,1.8);box(furn,wood,0,.3,6.6,.5,.6,.5);block(0,7)}
  else if(VAR==='alchimista'){cauldron(4,4);shelf(6,1,0);rug(4,4.2,2.4,2.4)}
- else{shelf(6,1,0);shelf(0,5,Math.PI/2);mapTable(4,5)}
+ else{shelf(6,1,0);mapTable(4,5)}
  // coppa con pozioni
  {const spots=[[1,6],[6,7],[2,3],[6,2],[1,4]].filter(([x,z])=>!blk.has(x+','+z));if(spots.length&&OBJM.coppa){const[px,pz]=spots[Math.abs(hsh(h.id+'p'))%spots.length];const g=new THREE.Group();g.position.set(px,0,pz);furn.add(g);const ped=marblePedestal(.6);g.add(ped);const m=OBJM.coppa.clone(true);m.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(m),sz=bb.getSize(new THREE.Vector3()),k=.55/Math.max(sz.x,sz.y,sz.z);m.scale.setScalar(k);m.position.y=.6-bb.min.y*k;g.add(m);
    const pid='HP_'+h.id,pots=[];if(!S.picked[pid])for(let i=0;i<3;i++){const pt=houseFlask(['#ff3a6a','#3ab0ff','#ff3a6a'][i],['#a0103a','#1060a0','#a0103a'][i]);pt.scale.setScalar(.95);pt.position.set(-.1+i*.1,.6+.55*.6,(i%2)*.06-.02);pt.rotation.z=(i-1)*.18;g.add(pt);pots.push(pt)}
@@ -6684,13 +6684,13 @@ requestAnimationFrame(gpLoop);
 
 // d-pad: si può strisciare il dito da una freccia all'altra
 const dpad=$('dpad');let dpId=null;
-function dpFrom(e){const r=dpad.getBoundingClientRect(),R=r.width/2;let x=e.clientX-r.left-R,y=e.clientY-r.top-R;const L=Math.hypot(x,y),mx=R*.55;{const je=L>=R*.5;if(je&&!window.joyEdge)window.joyEdgeT=performance.now();window.joyEdge=je}const k=L>mx?mx/L:1;$('jknob').style.transform='translate(calc(-50% + '+(x*k)+'px),calc(-50% + '+(y*k)+'px))';if(L<R*.3){dpLast=null;return null}
+function dpFrom(e){const r=dpad.getBoundingClientRect(),R=r.width/2;let x=e.clientX-r.left-R,y=e.clientY-r.top-R;const L=Math.hypot(x,y),mx=R*.55;window.joyMag=L/R;{const je=L>=R*.5;if(je&&!window.joyEdge)window.joyEdgeT=performance.now();window.joyEdge=je}const k=L>mx?mx/L:1;$('jknob').style.transform='translate(calc(-50% + '+(x*k)+'px),calc(-50% + '+(y*k)+'px))';if(L<R*.3){dpLast=null;return null}
  const a=Math.atan2(y,x),deg=a*180/Math.PI;const M={0:['r'],1:['d','r'],2:['d'],3:['d','l'],4:['l'],'-4':['l'],'-3':['u','l'],'-2':['u'],'-1':['u','r']};
  const sect=o=>{const c=o*45,half=(Math.abs(o)%2===1)?25:20;let dd=((deg-c+540)%360)-180;return Math.abs(dd)<=half+(dpLast===o?12:0)};
  if(dpLast!=null&&sect(dpLast))return M[dpLast];for(const o of[0,2,-2,4,1,-1,3,-3]){if(sect(o)||(o===4&&sect(-4))){dpLast=o;return M[o]}}return dpLast!=null?M[dpLast]:null}
 let dpLast=null,dpStartT=0;
 function dpSet(d){held.clear();if(!d){window.joyEdge=false;dpad.classList.remove('run','charge')}if(d)d.forEach(k=>held.add(k));else $('jknob').style.transform='translate(-50%,-50%)';dpad.classList.toggle('on',!!d)}
-dpad.addEventListener('pointerdown',e=>{e.preventDefault();dpId=e.pointerId;dpad.setPointerCapture(e.pointerId);dpLast=null;dpStartT=performance.now();dpSet(dpFrom(e))});
+dpad.addEventListener('pointerdown',e=>{e.preventDefault();dpId=e.pointerId;dpad.setPointerCapture(e.pointerId);dpLast=null;dpStartT=performance.now();P.fs=0;P.holdT=0;dpSet(dpFrom(e))});
 dpad.addEventListener('pointermove',e=>{if(e.pointerId===dpId)dpSet(dpFrom(e))});
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>dpad.addEventListener(ev,e=>{if(e.pointerId===dpId){dpId=null;dpSet(null)}}));
 $('ba').addEventListener('pointerdown',e=>{e.preventDefault();$('ba').classList.add('on');pressA()});
@@ -6746,10 +6746,11 @@ function monCard(m,btns){
 /* ================= MOVIMENTO ================= */
 function update(dt){
  if(HIN){houseUpdate(dt);return}
- const SLOW=!!(SUMMON&&S&&S.won&&!S.nyxDone&&P.y<SUMMON.gy-1&&P.y>SUMMON.y+5);if(SLOW&&!update.sw&&mode==='world'){update.sw=1}if(!SLOW)update.sw=0;const RUN_=isRun();const STEP=SLOW?(RUN_?380:560):(RUN_?170:270);
+ const SLOW=!!(SUMMON&&S&&S.won&&!S.nyxDone&&P.y<SUMMON.gy-1&&P.y>SUMMON.y+5);if(SLOW&&!update.sw&&mode==='world'){update.sw=1}if(!SLOW)update.sw=0;const RUN_=isRun();const STEP=SLOW?(RUN_?380:560):(RUN_?170:(dpId!=null&&(window.joyMag||1)<.46?360:270));
  if(P.moving&&mode==='world'&&held.size){const mx=Math.sign(P.tx-P.fx),my=Math.sign(P.ty-P.fy),hx=held.has('l')?-1:held.has('r')?1:0,hy=held.has('u')?-1:held.has('d')?1:0;if((mx&&hx===-mx&&(!my||hy!==my))||(my&&hy===-my&&(!mx||hx!==mx))){if(!blocked(P.fx,P.fy)){const tx=P.tx,ty=P.ty;P.tx=P.fx;P.ty=P.fy;P.fx=tx;P.fy=ty;P.t=1-P.t;P.x=P.fx;P.y=P.fy;P.dir=hy?(hy<0?'u':'d'):(hx<0?'l':'r');if(P.diag)P.dg=Math.atan2(P.tx-P.fx,P.ty-P.fy)}}}
- if(P.moving){P.t+=dt/(STEP*(P.diag?1.2:1));P.walk+=dt/STEP;if(P.t>=1){P.carry=Math.min(.6,P.t-1);P.carryT=performance.now();P.moving=false;P.x=P.tx;P.y=P.ty;onStep()}}
- if(!P.moving&&mode==='world'&&performance.now()-dpStartT>45){const d=['u','d','l','r'].find(k=>held.has(k));
+ if(P.moving){P.t+=dt/(STEP*(P.diag?1.2:1));P.walk+=dt/STEP;if(P.t>=1){P.carry=Math.min(.6,P.t-1);P.carryT=performance.now();P.moving=false;P.x=P.tx;P.y=P.ty;if(dpId!=null&&!P.fs){P.fs=1;P.holdT=performance.now()+170}onStep()}}
+ if(!P.moving&&mode==='world'&&dpId!=null&&performance.now()-dpStartT<=120){const d0=['u','d','l','r'].find(k=>held.has(k));if(d0)P.dir=d0}
+ if(!P.moving&&mode==='world'&&performance.now()-dpStartT>120&&performance.now()>(P.holdT||0)){const d=['u','d','l','r'].find(k=>held.has(k));
   const hv=['l','r'].find(k=>held.has(k)),vv=['u','d'].find(k=>held.has(k));
   if(hv&&vv){const[ax]=DV[hv],[,ay]=DV[vv],nx=P.x+ax,ny=P.y+ay;if(!blocked(nx,ny)&&!npcAt(nx,ny)&&!houseAt(nx,ny)&&(!blocked(P.x+ax,P.y)||!blocked(P.x,P.y+ay))){P.dir=vv;P.dg=Math.atan2(ax,ay);P.diag=1;P.moving=true;P.t=(performance.now()-(P.carryT||0)<130?P.carry||0:0);P.fx=P.x;P.fy=P.y;P.tx=nx;P.ty=ny;return}}
   P.dg=null;P.diag=0;let dd=d;if(hv&&vv){const ay=DV[vv][1],ax=DV[hv][0];dd=!blocked(P.x,P.y+ay)?vv:(!blocked(P.x+ax,P.y)?hv:vv)}
