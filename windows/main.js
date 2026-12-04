@@ -25,6 +25,19 @@ function get(url, onProgress, redirects = 0) {
 }
 
 let win;
+const TXT = { // it, en, es, fr, de
+  chk: ['Controllo aggiornamenti…', 'Checking for updates…', 'Buscando actualizaciones…', 'Recherche de mises à jour…', 'Suche nach Updates…'],
+  newv: ['Scarico la nuova versione del gioco…', 'Downloading the new game version…', 'Descargando la nueva versión del juego…', 'Téléchargement de la nouvelle version du jeu…', 'Neue Spielversion wird geladen…'],
+  dl: ['Scarico l\'aggiornamento…', 'Downloading update…', 'Descargando actualización…', 'Téléchargement de la mise à jour…', 'Update wird geladen…'],
+  done: ['Aggiornamento completato!', 'Update complete!', '¡Actualización completada!', 'Mise à jour terminée !', 'Update abgeschlossen!'],
+  latest: ['Hai già l\'ultima versione', 'You already have the latest version', 'Ya tienes la última versión', 'Vous avez déjà la dernière version', 'Du hast bereits die neueste Version'],
+  offline: ['Nessuna connessione: avvio la versione salvata', 'No connection: starting the saved version', 'Sin conexión: iniciando la versión guardada', 'Pas de connexion : lancement de la version enregistrée', 'Keine Verbindung: gespeicherte Version wird gestartet'],
+  nt: ['Nuova versione', 'New version', 'Nueva versión', 'Nouvelle version', 'Neue Version'],
+  nm: ['È disponibile un nuovo programma di installazione di Monsters Island. Vuoi scaricarlo? I salvataggi restano.', 'A new Monsters Island installer is available. Download it? Your saves will be kept.', 'Hay un nuevo instalador de Monsters Island. ¿Descargarlo? Tus partidas se conservan.', 'Un nouvel installateur de Monsters Island est disponible. Le télécharger ? Vos sauvegardes sont conservées.', 'Ein neues Installationsprogramm für Monsters Island ist verfügbar. Herunterladen? Deine Spielstände bleiben erhalten.'],
+  upd: ['Aggiorna all\'ultima versione', 'Update to the latest version', 'Actualizar a la última versión', 'Mettre à jour', 'Auf neueste Version aktualisieren'],
+  later: ['Più tardi', 'Later', 'Más tarde', 'Plus tard', 'Später']
+};
+function T(k) { let l = 'en'; try { l = (require('electron').app.getLocale() || 'en').slice(0, 2); } catch (e) {} const i = { it: 0, es: 2, fr: 3, de: 4 }[l] ?? 1; return (TXT[k] || [k])[i] || k; }
 function say(t, p) { if (win) win.webContents.executeJavaScript(`window.postMessage(${JSON.stringify({ t, p })},'*')`).catch(() => {}); }
 
 async function updateThenStart() {
@@ -37,15 +50,15 @@ async function updateThenStart() {
     const v = JSON.parse((await get(BASE + 'version.json')).toString());
     askShell = (v.win || 0) > SHELL;
     if ((v.game || 0) > local || !fs.existsSync(path.join(dir, 'index.html'))) {
-      say('Scarico la nuova versione del gioco…', 0);
+      say(T('newv'), 0);
       if (!fs.existsSync(path.join(dir, 'three.min.js'))) fs.writeFileSync(path.join(dir, 'three.min.js'), await get(BASE + 'three.min.js'));
-      const html = await get(BASE + 'index.html', p => say('Scarico l\'aggiornamento… ' + p + '%', p));
+      const html = await get(BASE + 'index.html', p => say(T('dl') + ' ' + p + '%', p));
       fs.writeFileSync(path.join(dir, 'index.html'), html);
       fs.writeFileSync(verFile, String(v.game || 0));
-      say('Aggiornamento completato!', 100);
-    } else say('Hai già l\'ultima versione', 100);
+      say(T('done'), 100);
+    } else say(T('latest'), 100);
   } catch (e) {
-    say('Nessuna connessione: avvio la versione salvata', 100);
+    say(T('offline'), 100);
   }
   const downloaded = path.join(dir, 'index.html');
   const target = fs.existsSync(downloaded) && fs.existsSync(path.join(dir, 'three.min.js')) ? downloaded : path.join(__dirname, 'game', 'index.html');
@@ -53,7 +66,7 @@ async function updateThenStart() {
     win.loadFile(target);
     if (askShell) setTimeout(() => {
       const { dialog } = require('electron');
-      dialog.showMessageBox(win, { type: 'info', buttons: ['Aggiorna all\'ultima versione', 'Più tardi'], title: 'Nuova versione', message: 'È disponibile un nuovo programma di installazione di Monsters Island. Vuoi scaricarlo? I salvataggi restano.' })
+      dialog.showMessageBox(win, { type: 'info', buttons: [T('upd'), T('later')], title: T('nt'), message: T('nm') })
         .then(r => { if (r.response === 0) shell.openExternal(BASE + 'MonstersIsland-Setup.exe'); });
     }, 3000);
   }, 700);
@@ -78,6 +91,6 @@ app.whenReady().then(() => {
   if (STEAM) win.setFullScreen(true);
   win.webContents.on('before-input-event', (e, input) => { if (input.type === 'keyDown' && input.key === 'F11') win.setFullScreen(!win.isFullScreen()); });
   if (STEAM) win.loadFile(path.join(__dirname, 'game', 'index.html'));
-  else win.loadFile(path.join(__dirname, 'splash.html')).then(updateThenStart);
+  else win.loadFile(path.join(__dirname, 'splash.html')).then(() => { say(T('chk'), 0); updateThenStart(); });
 });
 app.on('window-all-closed', () => app.quit());

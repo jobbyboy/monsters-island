@@ -77,7 +77,7 @@ public class MainActivity extends Activity {
         title.setAdjustViewBounds(true);
         int lsz = Math.min(getResources().getDisplayMetrics().heightPixels, getResources().getDisplayMetrics().widthPixels) * 55 / 100;
         status = new TextView(this);
-        status.setText("Controllo aggiornamenti…");
+        status.setText(T("chk"));
         status.setTextColor(Color.rgb(240, 225, 195));
         status.setTextSize(16);
         status.setGravity(Gravity.CENTER);
@@ -94,6 +94,27 @@ public class MainActivity extends Activity {
         immersive();
 
         new Thread(this::updateThenStart).start();
+    }
+
+    private static final java.util.Map<String,String[]> TXT=new java.util.HashMap<>();
+    static {
+        // ordine: it, en, es, fr, de
+        TXT.put("chk",new String[]{"Controllo aggiornamenti…","Checking for updates…","Buscando actualizaciones…","Recherche de mises à jour…","Suche nach Updates…"});
+        TXT.put("newv",new String[]{"Scarico la nuova versione del gioco…","Downloading the new game version…","Descargando la nueva versión del juego…","Téléchargement de la nouvelle version du jeu…","Neue Spielversion wird geladen…"});
+        TXT.put("eng",new String[]{"Preparo il motore 3D…","Preparing the 3D engine…","Preparando el motor 3D…","Préparation du moteur 3D…","3D-Engine wird vorbereitet…"});
+        TXT.put("dl",new String[]{"Scarico l'aggiornamento…","Downloading update…","Descargando actualización…","Téléchargement de la mise à jour…","Update wird geladen…"});
+        TXT.put("done",new String[]{"Aggiornamento completato!","Update complete!","¡Actualización completada!","Mise à jour terminée !","Update abgeschlossen!"});
+        TXT.put("latest",new String[]{"Hai già l'ultima versione","You already have the latest version","Ya tienes la última versión","Vous avez déjà la dernière version","Du hast bereits die neueste Version"});
+        TXT.put("offline",new String[]{"Nessuna connessione: avvio la versione salvata","No connection: starting the saved version","Sin conexión: iniciando la versión guardada","Pas de connexion : lancement de la version enregistrée","Keine Verbindung: gespeicherte Version wird gestartet"});
+        TXT.put("nt",new String[]{"Nuova app disponibile","New app available","Nueva app disponible","Nouvelle application disponible","Neue App verfügbar"});
+        TXT.put("nm",new String[]{"Questa volta serve reinstallare l'app di Monsters Island. Vuoi scaricarla adesso? I salvataggi restano.","This time Monsters Island needs to be reinstalled. Download it now? Your saves will be kept.","Esta vez hay que reinstalar Monsters Island. ¿Quieres descargarla ahora? Tus partidas se conservan.","Cette fois, il faut réinstaller Monsters Island. La télécharger maintenant ? Vos sauvegardes sont conservées.","Diesmal muss Monsters Island neu installiert werden. Jetzt herunterladen? Deine Spielstände bleiben erhalten."});
+        TXT.put("upd",new String[]{"Aggiorna all'ultima versione","Update to the latest version","Actualizar a la última versión","Mettre à jour","Auf neueste Version aktualisieren"});
+        TXT.put("later",new String[]{"Più tardi","Later","Más tarde","Plus tard","Später"});
+    }
+    private static String T(String k) {
+        String l = java.util.Locale.getDefault().getLanguage();
+        int i = l.equals("it") ? 0 : l.equals("es") ? 2 : l.equals("fr") ? 3 : l.equals("de") ? 4 : 1;
+        String[] a = TXT.get(k); return a == null ? k : a[i];
     }
 
     private int dp(int v) { return (int) (v * getResources().getDisplayMetrics().density); }
@@ -153,17 +174,17 @@ public class MainActivity extends Activity {
             int bundled = bundledVersion();
             int localGame = Math.max(bundled, html.exists() ? prefs.getInt("gameV", 0) : 0);
             if (remoteGame > localGame) {
-                say("Scarico la nuova versione del gioco…", 0);
+                say(T("newv"), 0);
                 File three = new File(gameDir(), "three.min.js");
-                if (!three.exists()) download(BASE + "three.min.js", three, "Preparo il motore 3D…");
-                download(BASE + "index.html", html, "Scarico l'aggiornamento…");
+                if (!three.exists()) download(BASE + "three.min.js", three, T("eng"));
+                download(BASE + "index.html", html, T("dl"));
                 prefs.edit().putInt("gameV", remoteGame).apply();
-                say("Aggiornamento completato!", 100);
+                say(T("done"), 100);
             } else {
-                say("Hai già l'ultima versione", 100);
+                say(T("latest"), 100);
             }
         } catch (Exception e) {
-            say("Nessuna connessione: avvio la versione salvata", -1);
+            say(T("offline"), -1);
         }
         final boolean askShell = shellUpdate;
         runOnUiThread(() -> startGame(askShell));
@@ -186,11 +207,11 @@ public class MainActivity extends Activity {
     private void askApkUpdate() {
         if (isFinishing()) return;
         new AlertDialog.Builder(this)
-            .setTitle("Nuova app disponibile")
-            .setMessage("Questa volta serve reinstallare l'app di Monsters Island. Vuoi scaricarla adesso? I salvataggi restano.")
-            .setPositiveButton("Aggiorna all'ultima versione", (d, w) ->
+            .setTitle(T("nt"))
+            .setMessage(T("nm"))
+            .setPositiveButton(T("upd"), (d, w) ->
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(BASE + "MonstersIsland.apk"))))
-            .setNegativeButton("Più tardi", null)
+            .setNegativeButton(T("later"), null)
             .show();
     }
 
